@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --iron-deep: #0e1217;
+    --iron-panel: #151b22;
+    --iron-elevated: #1c242e;
+    --iron-inset: #10151b;
+    --brass-bright: #e0b35a;
+    --brass-mid: #b68737;
+    --brass-dark: #6f4f1d;
+    --amber-glow: #f59e0b;
+    --cyan-glow: #22d3ee;
+    --crimson-glow: #ef4444;
+    --parchment: #ece3d2;
+    --muted-brass: #a89980;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--iron-deep);
+    color: var(--parchment);
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-mono-gauge {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Slate iron riveted panel aesthetic */
+.iron-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 226, 168, 0.045) 0%, rgba(255, 226, 168, 0) 28%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #1a222b 0%, #131920 100%);
+  border: 1px solid rgba(182, 135, 55, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(236, 198, 120, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 6px 20px rgba(0, 0, 0, 0.48);
+}
+
+.iron-inset {
+  background: linear-gradient(180deg, #0d1218 0%, #121820 100%);
+  border: 1px solid rgba(182, 135, 55, 0.28);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(224, 179, 90, 0.12);
+}
+
+.brass-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 164, 78, 0.55) 20%, rgba(212, 164, 78, 0.55) 80%, transparent 100%);
+}
+
+/* Brass tactile button */
+.brass-btn {
+  background: linear-gradient(180deg, #c99a44 0%, #9b6e24 55%, #7c5419 100%);
+  border: 1px solid #ecc676;
+  color: #161108;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 232, 179, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: filter 120ms ease, transform 100ms ease, box-shadow 120ms ease;
+}
+
+.brass-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.6),
+    0 0 12px rgba(245, 158, 11, 0.32);
+}
+
+.brass-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.brass-btn:disabled {
+  opacity: 0.42;
+  filter: grayscale(0.5);
+  cursor: not-allowed;
+}
+
+.iron-btn {
+  background: linear-gradient(180deg, #25303d 0%, #19212a 100%);
+  border: 1px solid rgba(182, 135, 55, 0.42);
+  color: #e8dfd0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 163, 0.14),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.iron-btn:hover:not(:disabled) {
+  border-color: rgba(224, 179, 90, 0.85);
+  background: linear-gradient(180deg, #2d3a4a 0%, #1f2935 100%);
+}
+
+.iron-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Vacuum-tube glass progress bar */
+.vacuum-tube {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #090d12 0%, #141c25 55%, #0b1016 100%);
+  border: 1.5px solid #8a6427;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(235, 194, 112, 0.25);
+  overflow: hidden;
+}
+
+.vacuum-tube::after {
+  content: '';
+  position: absolute;
+  inset: 1px 4px auto 4px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.15));
+  pointer-events: none;
+}
+
+.vacuum-tube-ticks {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent calc(25% - 1px),
+    rgba(0, 0, 0, 0.42) calc(25% - 1px),
+    rgba(0, 0, 0, 0.42) 25%
+  );
+  pointer-events: none;
+}
+
+.vacuum-fill-amber {
+  background: linear-gradient(90deg, #b45309 0%, #f59e0b 55%, #fde68a 100%);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.72);
+}
+
+.vacuum-fill-cyan {
+  background: linear-gradient(90deg, #0e7490 0%, #06b6d4 55%, #a5f3fc 100%);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.72);
+}
+
+.vacuum-fill-emerald {
+  background: linear-gradient(90deg, #047857 0%, #10b981 55%, #a7f3d0 100%);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+}
+
+.vacuum-fill-crimson {
+  background: linear-gradient(90deg, #991b1b 0%, #ef4444 55%, #fca5a5 100%);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+}
+
+/* Custom brass scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1218;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(182, 135, 55, 0.45);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 179, 90, 0.75);
+}

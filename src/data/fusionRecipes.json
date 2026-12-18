@@ -1,0 +1,114 @@
+[
+  {
+    "Name": "recipe_aether_owl",
+    "parentA": "brass_fawn",
+    "parentB": "wisp_moth",
+    "resultSpeciesId": "aether_owl",
+    "guaranteedTrait": "Bioluminescent",
+    "loreNote": "Woodland grace infused with gaslamp spirit light."
+  },
+  {
+    "Name": "recipe_moss_stag",
+    "parentA": "brass_fawn",
+    "parentB": "cinder_newt",
+    "resultSpeciesId": "moss_stag",
+    "guaranteedTrait": "Docile",
+    "loreNote": "Hearth warmth accelerates living brass-antler flora."
+  },
+  {
+    "Name": "recipe_gloom_lynx",
+    "parentA": "wisp_moth",
+    "parentB": "cinder_newt",
+    "resultSpeciesId": "gloom_lynx",
+    "guaranteedTrait": "Aetheric",
+    "loreNote": "Smoked embers and spirit dust condense into an umbral predator."
+  },
+  {
+    "Name": "recipe_gilded_griffin",
+    "parentA": "moss_stag",
+    "parentB": "aether_owl",
+    "resultSpeciesId": "gilded_griffin",
+    "guaranteedTrait": "Armored",
+    "loreNote": "Clockwork musculature crowns an astral avian frame."
+  },
+  {
+    "Name": "recipe_tempest_drake",
+    "parentA": "cinder_newt",
+    "parentB": "aether_owl",
+    "resultSpeciesId": "tempest_drake",
+    "guaranteedTrait": "Volatile",
+    "loreNote": "Thermal scales supercharged with high-altitude aether."
+  },
+  {
+    "Name": "recipe_mirage_kitsune",
+    "parentA": "wisp_moth",
+    "parentB": "gloom_lynx",
+    "resultSpeciesId": "mirage_kitsune",
+    "guaranteedTrait": "Bioluminescent",
+    "loreNote": "Refracted shadows blossom into nine luminous phantom tails."
+  },
+  {
+    "Name": "recipe_basalt_golem",
+    "parentA": "moss_stag",
+    "parentB": "cinder_newt",
+    "resultSpeciesId": "basalt_golem",
+    "guaranteedTrait": "Armored",
+    "loreNote": "Living root-stone vitrifies around a roaring furnace core."
+  },
+  {
+    "Name": "recipe_miasma_hound",
+    "parentA": "gloom_lynx",
+    "parentB": "basalt_golem",
+    "resultSpeciesId": "miasma_hound",
+    "guaranteedTrait": "Void-Touched",
+    "loreNote": "Cracked crucible slag binds an abyssal hunting spirit."
+  },
+  {
+    "Name": "recipe_chronos_sphinx",
+    "parentA": "gilded_griffin",
+    "parentB": "mirage_kitsune",
+    "resultSpeciesId": "chronos_sphinx",
+    "guaranteedTrait": "Aetheric",
+    "loreNote": "Precision brass wings interlock with prismatic illusion."
+  },
+  {
+    "Name": "recipe_solar_leviathan",
+    "parentA": "tempest_drake",
+    "parentB": "basalt_golem",
+    "resultSpeciesId": "solar_leviathan",
+    "guaranteedTrait": "Volatile",
+    "loreNote": "Arc-lightning ignites molten basalt into a supermax titan."
+  },
+  {
+    "Name": "recipe_iron_manticore",
+    "parentA": "gilded_griffin",
+    "parentB": "miasma_hound",
+    "resultSpeciesId": "iron_manticore",
+    "guaranteedTrait": "Armored",
+    "loreNote": "Rift-forged fangs fused to an armored dreadnought chassis."
+  },
+  {
+    "Name": "recipe_abyss_kraken",
+    "parentA": "tempest_drake",
+    "parentB": "miasma_hound",
+    "resultSpeciesId": "abyss_kraken",
+    "guaranteedTrait": "Void-Touched",
+    "loreNote": "Trench pressure and storm coils birth an abyssal sovereign."
+  },
+  {
+    "Name": "recipe_eclipse_seraph_a",
+    "parentA": "chronos_sphinx",
+    "parentB": "abyss_kraken",
+    "resultSpeciesId": "eclipse_seraph",
+    "guaranteedTrait": "Void-Touched",
+    "loreNote": "Forbidden synthesis: timework geometry encircles deep voidlight."
+  },
+  {
+    "Name": "recipe_eclipse_seraph_b",
+    "parentA": "solar_leviathan",
+    "parentB": "iron_manticore",
+    "resultSpeciesId": "eclipse_seraph",
+    "guaranteedTrait": "Volatile",
+    "loreNote": "Unbridled crucible fire collapses into an orbiting null-engine."
+  }
+]
