@@ -61,6 +61,50 @@ export interface EnclosureUpgradeRow {
   description: string
 }
 
+export type FloraCategory = 'Meadow' | 'Forest' | 'Wetland' | 'Mycelial' | 'Blighted'
+
+export type FloraId =
+  | 'grass_tuft'
+  | 'berry_bush'
+  | 'broadleaf_tree'
+  | 'conifer_pine'
+  | 'water_fern'
+  | 'crystal_reed'
+  | 'glow_fungi'
+  | 'blight_thorn'
+
+export interface FloraRow {
+  /** Unreal Engine 5.8 DataTable Row Name (mirrors id) */
+  Name: string
+  id: FloraId
+  name: string
+  category: FloraCategory
+  costCash: number
+  icon: string
+  color: string
+  preferredTier: ContainmentTier
+  description: string
+}
+
+export interface HabitatClassificationRow {
+  /** Unreal Engine 5.8 DataTable Row Name */
+  Name: string
+  id: string
+  habitatType: string
+  floraCategory: FloraCategory | 'Any' | 'None'
+  minRatio: number
+  minCount: number
+  priority: number
+  floorColorTop: string
+  floorColorBottom: string
+  accentColor: string
+  saplingTitle: string
+  youngTitle: string
+  matureTitle: string
+  ancientTitle: string
+  description: string
+}
+
 export const MATURATION_STAGE_ORDER: readonly MaturationStage[] = [
   'Sapling',
   'Young',

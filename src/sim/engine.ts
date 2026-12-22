@@ -1,13 +1,18 @@
 import {
+  classifyEnclosureHabitat,
+  createDefaultFloraForTier,
+  getFloraById,
   getMaturationStage,
   getMaturationStageIndex,
   getSpeciesById,
   getTierIndex,
   getUpgradeById,
+  MAX_ENCLOSURE_FLORA,
   resolveFusion,
   TRAIT_EFFECTS,
   type ContainmentTier,
   type CreatureTrait,
+  type FloraId,
 } from '../data'
 import {
   BASE_GROWTH_PCT_PER_DAY,
@@ -348,6 +353,11 @@ export function createInitialParkState(): ParkState {
     agePct: 32, // Young stage
     integrity: 100,
     upgrades: [],
+    flora: {
+      grass_tuft: 2,
+      berry_bush: 2,
+      broadleaf_tree: 1,
+    },
     creatureId: 'cr_1',
     isBreached: false,
     breachDaysRemaining: 0,
@@ -362,6 +372,11 @@ export function createInitialParkState(): ParkState {
     agePct: 12, // Sapling stage
     integrity: 100,
     upgrades: ['piston_soil_aerators'],
+    flora: {
+      glow_fungi: 2,
+      water_fern: 1,
+      crystal_reed: 1,
+    },
     creatureId: 'cr_2',
     isBreached: false,
     breachDaysRemaining: 0,
@@ -690,6 +705,7 @@ export function buildEnclosureAt(
     agePct: 0, // Every new enclosure starts at Sapling (0%)
     integrity: 100,
     upgrades: [],
+    flora: createDefaultFloraForTier(tier),
     creatureId: null,
     isBreached: false,
     breachDaysRemaining: 0,
@@ -1139,3 +1155,104 @@ export function synthesizeCreatures(
   nextState.lastDailySummary = computeDailyEconomySummary(nextState)
   return { state: nextState, offspringId }
 }
+
+export function addFloraToEnclosure(
+  state: ParkState,
+  enclosureId: string,
+  floraId: FloraId,
+): { state: ParkState; error?: string } {
+  const enc = state.enclosures[enclosureId]
+  if (!enc) return { state, error: 'Enclosure not found.' }
+  const floraRow = getFloraById(floraId)
+  const currentFlora = enc.flora ?? {}
+  const totalCount = Object.values(currentFlora).reduce((acc, n) => acc + (n ?? 0), 0)
+  if (totalCount >= MAX_ENCLOSURE_FLORA) {
+    return {
+      state,
+      error: `Enclosure flora capacity reached (${MAX_ENCLOSURE_FLORA} plants max). Remove a plant first.`,
+    }
+  }
+  if (state.cash < floraRow.costCash) {
+    return { state, error: `Requires $${floraRow.costCash} to plant ${floraRow.name}.` }
+  }
+
+  const nextFlora: Partial<Record<FloraId, number>> = {
+    ...currentFlora,
+    [floraId]: (currentFlora[floraId] ?? 0) + 1,
+  }
+  const updatedEnc: Enclosure = { ...enc, flora: nextFlora }
+  const stage = getMaturationStage(updatedEnc.agePct)
+  const prevClass = classifyEnclosureHabitat(currentFlora, stage)
+  const nextClass = classifyEnclosureHabitat(nextFlora, stage)
+
+  let logs = state.logs
+  let nextId = state.nextIdCounter
+  if (nextClass.habitatName !== prevClass.habitatName) {
+    logs = appendLog(
+      logs,
+      state.day,
+      'info',
+      `${enc.name} reclassified as ${nextClass.habitatName} (${nextClass.habitatType}).`,
+      nextId++,
+    )
+  }
+
+  return {
+    state: {
+      ...state,
+      cash: state.cash - floraRow.costCash,
+      enclosures: { ...state.enclosures, [enclosureId]: updatedEnc },
+      logs,
+      nextIdCounter: nextId,
+    },
+  }
+}
+
+export function removeFloraFromEnclosure(
+  state: ParkState,
+  enclosureId: string,
+  floraId: FloraId,
+): { state: ParkState; error?: string } {
+  const enc = state.enclosures[enclosureId]
+  if (!enc) return { state, error: 'Enclosure not found.' }
+  const currentFlora = enc.flora ?? {}
+  const curCount = currentFlora[floraId] ?? 0
+  if (curCount <= 0) return { state, error: 'None planted in this enclosure.' }
+
+  const nextFlora: Partial<Record<FloraId, number>> = { ...currentFlora }
+  if (curCount <= 1) {
+    delete nextFlora[floraId]
+  } else {
+    nextFlora[floraId] = curCount - 1
+  }
+
+  const floraRow = getFloraById(floraId)
+  const refund = Math.floor(floraRow.costCash * 0.5)
+  const updatedEnc: Enclosure = { ...enc, flora: nextFlora }
+  const stage = getMaturationStage(updatedEnc.agePct)
+  const prevClass = classifyEnclosureHabitat(currentFlora, stage)
+  const nextClass = classifyEnclosureHabitat(nextFlora, stage)
+
+  let logs = state.logs
+  let nextId = state.nextIdCounter
+  if (nextClass.habitatName !== prevClass.habitatName) {
+    logs = appendLog(
+      logs,
+      state.day,
+      'info',
+      `${enc.name} reclassified as ${nextClass.habitatName} (${nextClass.habitatType}).`,
+      nextId++,
+    )
+  }
+
+  return {
+    state: {
+      ...state,
+      cash: state.cash + refund,
+      enclosures: { ...state.enclosures, [enclosureId]: updatedEnc },
+      logs,
+      nextIdCounter: nextId,
+    },
+  }
+}
+

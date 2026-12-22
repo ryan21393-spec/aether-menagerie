@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Compass, Dna, Hammer, ScrollText, Search } from 'lucide-react'
+import type { FloraId } from './data'
 import {
+  addFloraToEnclosure,
   adoptSpecies,
   advanceMultipleDays,
   advanceSimulationTime,
@@ -14,6 +16,7 @@ import {
   getTile,
   installUpgradeOnEnclosure,
   loadParkState,
+  removeFloraFromEnclosure,
   repairEnclosure,
   saveParkState,
   synthesizeCreatures,
@@ -24,7 +27,12 @@ import {
 import { BuildPanel } from './components/BuildPanel'
 import { ExpeditionPanel } from './components/ExpeditionPanel'
 import { InspectorPanel } from './components/InspectorPanel'
-import { IsoParkCanvas, type BuildTool } from './components/IsoParkCanvas'
+import {
+  IsoParkCanvas,
+  type BuildTool,
+  type CameraFocusRequest,
+} from './components/IsoParkCanvas'
+import { MusicPlayerWidget } from './components/MusicPlayerWidget'
 import { SynthesisPanel } from './components/SynthesisPanel'
 import { TopControlBar } from './components/TopControlBar'
 import { Ue5ExportModal } from './components/Ue5ExportModal'
@@ -47,6 +55,7 @@ export function App() {
     const initial = loadParkState()
     return Object.keys(initial.enclosures)[0] ?? null
   })
+  const [focusRequest, setFocusRequest] = useState<CameraFocusRequest | null>(null)
   const [toast, setToast] = useState<{ text: string; tone: 'info' | 'error' } | null>(null)
   const [showUe5Modal, setShowUe5Modal] = useState(false)
 
@@ -111,17 +120,13 @@ export function App() {
           return
         }
         setState(res.state)
-        if (
-          selectedEnclosureId &&
-          !res.state.enclosures[selectedEnclosureId]
-        ) {
+        if (selectedEnclosureId && !res.state.enclosures[selectedEnclosureId]) {
           setSelectedEnclosureId(Object.keys(res.state.enclosures)[0] ?? null)
         }
         showToast('Salvaged structure.')
         return
       }
 
-      // Inspect mode
       const tile = getTile(state, x, y)
       if (tile?.kind === 'enclosure' && tile.enclosureId) {
         setSelectedEnclosureId(tile.enclosureId)
@@ -157,6 +162,10 @@ export function App() {
     setTool({ mode: 'inspect' })
   }
 
+  const handleFocusEnclosure = (x: number, y: number) => {
+    setFocusRequest({ x, y, nonce: Date.now() })
+  }
+
   const handleAssignCreature = (creatureId: string, enclosureId: string | null) => {
     const res = assignCreatureToEnclosure(state, creatureId, enclosureId)
     if (res.error) {
@@ -174,6 +183,24 @@ export function App() {
     }
     setState(res.state)
     showToast('Soil Core applied: +25% habitat maturation!')
+  }
+
+  const handleAddFlora = (enclosureId: string, floraId: FloraId) => {
+    const res = addFloraToEnclosure(state, enclosureId, floraId)
+    if (res.error) {
+      showToast(res.error, 'error')
+      return
+    }
+    setState(res.state)
+  }
+
+  const handleRemoveFlora = (enclosureId: string, floraId: FloraId) => {
+    const res = removeFloraFromEnclosure(state, enclosureId, floraId)
+    if (res.error) {
+      showToast(res.error, 'error')
+      return
+    }
+    setState(res.state)
   }
 
   const handleInstallUpgrade = (enclosureId: string, upgradeId: string) => {
@@ -248,8 +275,14 @@ export function App() {
             state={state}
             tool={tool}
             selectedEnclosureId={selectedEnclosureId}
+            focusRequest={focusRequest}
             onTileClick={handleTileClick}
           />
+
+          {/* Top-Left Compact Folder-Based Steampunk Music Player */}
+          <div className="pointer-events-none absolute top-3 left-3 z-20 w-[296px] max-w-[calc(100%-24px)]">
+            <MusicPlayerWidget />
+          </div>
 
           {/* Subtle Action Feedback Toast */}
           {toast && (
@@ -354,8 +387,11 @@ export function App() {
                 state={state}
                 selectedEnclosureId={selectedEnclosureId}
                 onSelectEnclosure={handleSelectEnclosure}
+                onFocusEnclosure={handleFocusEnclosure}
                 onAssignCreature={handleAssignCreature}
                 onApplySoilCore={handleApplySoilCore}
+                onAddFlora={handleAddFlora}
+                onRemoveFlora={handleRemoveFlora}
                 onInstallUpgrade={handleInstallUpgrade}
                 onRepairEnclosure={handleRepairEnclosure}
               />

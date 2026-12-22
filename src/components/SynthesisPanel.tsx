@@ -7,6 +7,7 @@ import {
   TRAIT_EFFECTS,
 } from '../data'
 import { SYNTHESIS_CASH_COST, SYNTHESIS_RP_COST, type ParkState } from '../sim'
+import { SpeciesIcon } from './SpeciesIcon'
 
 interface SynthesisPanelProps {
   state: ParkState
@@ -137,10 +138,10 @@ export const SynthesisPanel: React.FC<SynthesisPanelProps> = ({ state, onSynthes
 
           <div className="flex items-center gap-3">
             <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#0d1218] text-2xl shadow-lg"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#0d1218] shadow-lg"
               style={{ borderColor: preview.resultSpecies.accentColor }}
             >
-              {preview.resultSpecies.icon}
+              <SpeciesIcon speciesId={preview.resultSpecies.id} size="lg" />
             </div>
             <div className="min-w-0">
               <div className="truncate text-sm font-bold text-[#f7eedc]">
@@ -226,12 +227,13 @@ export const SynthesisPanel: React.FC<SynthesisPanelProps> = ({ state, onSynthes
                   key={r.Name}
                   className="flex items-center justify-between gap-1 rounded bg-[#0c1117] px-2 py-1.5 text-[10px]"
                 >
-                  <span className="truncate text-[#bfb29b]">
-                    {spA.icon} {spA.name} + {spB.icon} {spB.name}
+                  <span className="flex min-w-0 items-center gap-1 truncate text-[#bfb29b]">
+                    <SpeciesIcon speciesId={spA.id} size="sm" /> {spA.name} +{' '}
+                    <SpeciesIcon speciesId={spB.id} size="sm" /> {spB.name}
                   </span>
                   <ArrowRight className="h-3 w-3 shrink-0 text-amber-400" />
-                  <span className="shrink-0 font-semibold text-cyan-200">
-                    {res.icon} {res.name}
+                  <span className="flex shrink-0 items-center gap-1 font-semibold text-cyan-200">
+                    <SpeciesIcon speciesId={res.id} size="sm" /> {res.name}
                   </span>
                 </div>
               )

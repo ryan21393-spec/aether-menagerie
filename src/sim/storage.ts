@@ -1,3 +1,4 @@
+import { createDefaultFloraForTier } from '../data'
 import { createInitialParkState, SAVE_VERSION } from './engine'
 import type { ParkState } from './types'
 
@@ -16,6 +17,12 @@ export function loadParkState(): ParkState {
       !parsed.creatures
     ) {
       return createInitialParkState()
+    }
+    // Migrate older saves seamlessly by seeding tier-appropriate flora if missing
+    for (const enc of Object.values(parsed.enclosures)) {
+      if (!enc.flora) {
+        enc.flora = createDefaultFloraForTier(enc.tier)
+      }
     }
     return parsed
   } catch {

@@ -1,8 +1,14 @@
 import React from 'react'
 import { Eye, Footprints, Hammer, Shield, Sparkles, Trash2 } from 'lucide-react'
-import { CONTAINMENT_TIER_ORDER, getMaturationStage, getSpeciesById } from '../data'
+import {
+  classifyEnclosureHabitat,
+  CONTAINMENT_TIER_ORDER,
+  getMaturationStage,
+  getSpeciesById,
+} from '../data'
 import { ENCLOSURE_BLUEPRINTS, PATH_COST, type ParkState } from '../sim'
 import type { BuildTool } from './IsoParkCanvas'
+import { SpeciesIcon } from './SpeciesIcon'
 
 interface BuildPanelProps {
   state: ParkState
@@ -185,6 +191,7 @@ export const BuildPanel: React.FC<BuildPanelProps> = ({
             const cr = enc.creatureId ? state.creatures[enc.creatureId] : null
             const sp = cr ? getSpeciesById(cr.speciesId) : null
             const stage = getMaturationStage(enc.agePct)
+            const habitat = classifyEnclosureHabitat(enc.flora, stage)
             return (
               <button
                 key={enc.id}
@@ -193,11 +200,13 @@ export const BuildPanel: React.FC<BuildPanelProps> = ({
                 className="flex items-center justify-between rounded-md border border-[#b68737]/25 bg-[#121820]/80 px-2.5 py-1.5 text-left text-[11px] hover:border-amber-400/65"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-sm">{sp ? sp.icon : '🌿'}</span>
+                  <span className="flex h-5 w-5 items-center justify-center">
+                    {sp ? <SpeciesIcon speciesId={sp.id} size="sm" /> : '🌿'}
+                  </span>
                   <div>
                     <div className="font-semibold text-[#ece3d2]">{enc.name}</div>
                     <div className="text-[10px] text-[#9b8f7a]">
-                      {enc.tier} · {stage} ({Math.round(enc.agePct)}%)
+                      {habitat.habitatName} · {Math.round(enc.agePct)}%
                     </div>
                   </div>
                 </div>

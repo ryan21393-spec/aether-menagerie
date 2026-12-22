@@ -20,7 +20,7 @@
   {
     "Name": "wisp_moth",
     "id": "wisp_moth",
-    "name": "Lantern Moth",
+    "name": "Lantern Wisp",
     "family": "Spirit",
     "tier": "Sanctuary",
     "requiredMaturationStage": "Sapling",
@@ -31,9 +31,9 @@
     "adoptionCost": 155,
     "defenseGrant": 0,
     "researchYield": 2,
-    "icon": "🦋",
-    "accentColor": "#52e5d7",
-    "description": "Translucent gaslamp spirit whose wings trail harmless cyan aether dust."
+    "icon": "🔥",
+    "accentColor": "#38f2e6",
+    "description": "Translucent gaslamp spirit burning as a floating cyan-amber aether flame."
   },
   {
     "Name": "cinder_newt",

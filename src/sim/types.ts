@@ -1,4 +1,4 @@
-import type { ContainmentTier, CreatureTrait, MaturationStage } from '../data'
+import type { ContainmentTier, CreatureTrait, FloraId, MaturationStage } from '../data'
 
 export type SimulationSpeed = 0 | 1 | 5 | 20
 
@@ -23,6 +23,8 @@ export interface Enclosure {
   integrity: number
   /** Installed upgrade IDs from enclosureUpgrades.json */
   upgrades: string[]
+  /** Planted flora counts keyed by FloraId */
+  flora: Partial<Record<FloraId, number>>
   /** Assigned creature ID or null */
   creatureId: string | null
   /** Active breach state until emergency re-containment */

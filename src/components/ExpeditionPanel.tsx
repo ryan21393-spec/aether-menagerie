@@ -2,6 +2,7 @@ import React from 'react'
 import { Compass, Plane, PlusCircle, Sparkles } from 'lucide-react'
 import { getSpeciesById, SPECIES_TABLE, TRAIT_EFFECTS } from '../data'
 import { EXPEDITION_ZONES, type ExpeditionZoneId, type ParkState } from '../sim'
+import { SpeciesIcon } from './SpeciesIcon'
 import { VacuumTubeBar } from './VacuumTubeBar'
 
 interface ExpeditionPanelProps {
@@ -127,7 +128,7 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
                 className="flex items-center justify-between rounded-md border border-[#b68737]/25 bg-[#121820]/90 px-2.5 py-2"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-lg leading-none">{sp.icon}</span>
+                  <SpeciesIcon speciesId={sp.id} size="md" />
                   <div>
                     <div className="text-xs font-semibold text-[#efe4d0]">{sp.name}</div>
                     <div className="text-[10px] text-[#9e917b]">
@@ -175,7 +176,7 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
                   className="flex items-center justify-between rounded-md border border-[#b68737]/25 bg-[#121820] px-2.5 py-1.5 text-[11px]"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-base">{sp.icon}</span>
+                    <SpeciesIcon speciesId={sp.id} size="md" />
                     <div>
                       <div className="font-semibold text-[#efe4d0]">
                         {cr.nickname}{' '}

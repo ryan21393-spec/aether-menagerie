@@ -1,0 +1,90 @@
+[
+  {
+    "Name": "grass_tuft",
+    "id": "grass_tuft",
+    "name": "Emerald Grass Tufts",
+    "category": "Meadow",
+    "costCash": 15,
+    "icon": "🌾",
+    "color": "#34d399",
+    "preferredTier": "Sanctuary",
+    "description": "Soft swaying meadow blades that anchor open pastoral clearings."
+  },
+  {
+    "Name": "berry_bush",
+    "id": "berry_bush",
+    "name": "Amberberry Bush",
+    "category": "Meadow",
+    "costCash": 25,
+    "icon": "🫐",
+    "color": "#4ade80",
+    "preferredTier": "Sanctuary",
+    "description": "Flowering hedgerow shrub bearing sweet golden-crimson berries."
+  },
+  {
+    "Name": "broadleaf_tree",
+    "id": "broadleaf_tree",
+    "name": "Canopy Oak",
+    "category": "Forest",
+    "costCash": 40,
+    "icon": "🌳",
+    "color": "#10b981",
+    "preferredTier": "Sanctuary",
+    "description": "Sturdy broadleaf hardwood that builds lush woodland shade as it matures."
+  },
+  {
+    "Name": "conifer_pine",
+    "id": "conifer_pine",
+    "name": "Ironwood Conifer",
+    "category": "Forest",
+    "costCash": 40,
+    "icon": "🌲",
+    "color": "#059669",
+    "preferredTier": "Research",
+    "description": "Tall tiered evergreen with resinous needles suited to deep forests."
+  },
+  {
+    "Name": "water_fern",
+    "id": "water_fern",
+    "name": "Mire Ferns",
+    "category": "Wetland",
+    "costCash": 25,
+    "icon": "🌿",
+    "color": "#2dd4bf",
+    "preferredTier": "Research",
+    "description": "Arching emerald-teal fronds thriving in damp marshy soil."
+  },
+  {
+    "Name": "crystal_reed",
+    "id": "crystal_reed",
+    "name": "Crystalline Reeds",
+    "category": "Wetland",
+    "costCash": 35,
+    "icon": "💠",
+    "color": "#38bdf8",
+    "preferredTier": "Research",
+    "description": "Aether-mineralized wetland stalks that chime softly in mist."
+  },
+  {
+    "Name": "glow_fungi",
+    "id": "glow_fungi",
+    "name": "Bioluminescent Fungi",
+    "category": "Mycelial",
+    "costCash": 45,
+    "icon": "🍄",
+    "color": "#22d3ee",
+    "preferredTier": "Research",
+    "description": "Luminous spotted mushroom clusters radiating cold cyan sporelight."
+  },
+  {
+    "Name": "blight_thorn",
+    "id": "blight_thorn",
+    "name": "Twisted Deadwood",
+    "category": "Blighted",
+    "costCash": 45,
+    "icon": "🥀",
+    "color": "#f43f5e",
+    "preferredTier": "Supermax",
+    "description": "Gnarled iron-hard briars and ember-veined thorns native to abyssal vaults."
+  }
+]

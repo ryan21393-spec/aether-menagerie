@@ -197,3 +197,35 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(224, 179, 90, 0.75);
 }
+
+@keyframes wisp-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes wisp-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.wisp-float {
+  animation: wisp-bob 2.2s ease-in-out infinite;
+}
+
+.wisp-pulse {
+  transform-origin: center;
+  animation: wisp-aura-pulse 2s ease-in-out infinite;
+}
+

@@ -2,6 +2,10 @@ import React from 'react'
 import {
   AlertTriangle,
   CheckCircle2,
+  Leaf,
+  Minus,
+  Plus,
+  Search,
   ShieldAlert,
   Sparkles,
   Sprout,
@@ -9,20 +13,28 @@ import {
   Wrench,
 } from 'lucide-react'
 import {
+  classifyEnclosureHabitat,
   ENCLOSURE_UPGRADES_TABLE,
+  FLORA_TABLE,
   getSpeciesById,
   MATURATION_STAGE_ORDER,
+  MAX_ENCLOSURE_FLORA,
   TRAIT_EFFECTS,
+  type FloraId,
 } from '../data'
 import { computeEnclosureMetrics, SOIL_CORE_BOOST_PCT, type ParkState } from '../sim'
+import { SpeciesIcon } from './SpeciesIcon'
 import { VacuumTubeBar } from './VacuumTubeBar'
 
 interface InspectorPanelProps {
   state: ParkState
   selectedEnclosureId: string | null
   onSelectEnclosure: (id: string) => void
+  onFocusEnclosure: (x: number, y: number) => void
   onAssignCreature: (creatureId: string, enclosureId: string | null) => void
   onApplySoilCore: (enclosureId: string) => void
+  onAddFlora: (enclosureId: string, floraId: FloraId) => void
+  onRemoveFlora: (enclosureId: string, floraId: FloraId) => void
   onInstallUpgrade: (enclosureId: string, upgradeId: string) => void
   onRepairEnclosure: (enclosureId: string) => void
 }
@@ -31,8 +43,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   state,
   selectedEnclosureId,
   onSelectEnclosure,
+  onFocusEnclosure,
   onAssignCreature,
   onApplySoilCore,
+  onAddFlora,
+  onRemoveFlora,
   onInstallUpgrade,
   onRepairEnclosure,
 }) => {
@@ -47,7 +62,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </h2>
         <div className="iron-inset rounded-lg p-4 text-center text-xs text-[#9c907b]">
           Click any enclosure on the isometric park map or select one below to inspect habitat
-          maturation, comfort, containment integrity, and steampunk upgrades.
+          classification, flora mix, comfort, containment integrity, and steampunk upgrades.
         </div>
         <div className="flex flex-col gap-1.5">
           {enclosuresList.map((enc) => (
@@ -71,6 +86,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const creature = enclosure.creatureId ? state.creatures[enclosure.creatureId] ?? null : null
   const species = creature ? getSpeciesById(creature.speciesId) : null
   const metrics = computeEnclosureMetrics(enclosure, creature, state.lockdownDays > 0)
+  const habitat = classifyEnclosureHabitat(enclosure.flora, metrics.stage)
   const unassignedCreatures = Object.values(state.creatures).filter((c) => c.enclosureId === null)
 
   const repairCost = enclosure.isBreached
@@ -88,25 +104,106 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Header & Quick Switcher */}
-      <div className="flex items-center justify-between gap-2">
+      {/* Header & Zoom Focus Button */}
+      <div className="flex items-start justify-between gap-2">
         <div>
           <h2 className="font-display text-sm font-bold text-[#f4e5c8]">{enclosure.name}</h2>
           <div className="text-[10px] tracking-wider text-[#a59780] uppercase">
             {enclosure.tier} Class · Sector ({enclosure.x}, {enclosure.y})
           </div>
         </div>
-        <span
-          className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${
-            enclosure.tier === 'Supermax'
-              ? 'border-amber-500/60 bg-amber-950/60 text-amber-200'
-              : enclosure.tier === 'Research'
-                ? 'border-cyan-500/50 bg-cyan-950/60 text-cyan-200'
-                : 'border-emerald-500/50 bg-emerald-950/60 text-emerald-200'
-          }`}
-        >
-          {enclosure.tier}
-        </span>
+        <div className="flex items-center gap-1.5">
+          <button
+            id="zoom-enclosure-btn"
+            type="button"
+            onClick={() => onFocusEnclosure(enclosure.x, enclosure.y)}
+            title="Smoothly zoom camera into this enclosure"
+            className="iron-btn flex items-center gap-1 rounded px-2 py-1 text-[10px] font-semibold text-cyan-200"
+          >
+            <Search className="h-3 w-3 text-cyan-400" />
+            Zoom In
+          </button>
+          <span
+            className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${
+              enclosure.tier === 'Supermax'
+                ? 'border-amber-500/60 bg-amber-950/60 text-amber-200'
+                : enclosure.tier === 'Research'
+                  ? 'border-cyan-500/50 bg-cyan-950/60 text-cyan-200'
+                  : 'border-emerald-500/50 bg-emerald-950/60 text-emerald-200'
+            }`}
+          >
+            {enclosure.tier}
+          </span>
+        </div>
+      </div>
+
+      {/* Dynamic Habitat Classification & Flora Proportions */}
+      <div className="iron-inset rounded-lg p-2.5">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#a59880] uppercase">
+              <Leaf className="h-3 w-3 text-emerald-400" />
+              Dynamic Habitat Classification
+            </div>
+            <div className="mt-0.5 text-sm font-bold text-[#f5ead4]">{habitat.habitatName}</div>
+          </div>
+          <span
+            className="shrink-0 rounded border px-2 py-0.5 text-[10px] font-bold"
+            style={{
+              borderColor: `${habitat.rule.accentColor}77`,
+              backgroundColor: `${habitat.rule.accentColor}20`,
+              color: habitat.rule.accentColor,
+            }}
+          >
+            {habitat.habitatType}
+          </span>
+        </div>
+
+        <p className="mt-1 text-[10px] leading-snug text-[#9d907a]">{habitat.rule.description}</p>
+
+        {/* Live Flora Proportion Bar */}
+        <div className="mt-2">
+          <div className="mb-1 flex items-center justify-between text-[10px] text-[#a79a82]">
+            <span>Flora Composition</span>
+            <span className="font-mono-gauge">
+              {habitat.totalPlants}/{MAX_ENCLOSURE_FLORA} planted
+            </span>
+          </div>
+          {habitat.breakdown.length > 0 ? (
+            <>
+              <div className="flex h-2 w-full overflow-hidden rounded-full bg-black/45 ring-1 ring-[#b68737]/30">
+                {habitat.breakdown.map((b) => (
+                  <div
+                    key={b.category}
+                    style={{
+                      width: `${Math.round(b.ratio * 100)}%`,
+                      backgroundColor: b.color,
+                    }}
+                    title={`${b.category}: ${Math.round(b.ratio * 100)}% (${b.count})`}
+                  />
+                ))}
+              </div>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {habitat.breakdown.map((b) => (
+                  <span
+                    key={b.category}
+                    className="font-mono-gauge flex items-center gap-1 rounded bg-black/30 px-1.5 py-0.5 text-[10px] text-[#ded2bc]"
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: b.color }}
+                    />
+                    {b.category} {Math.round(b.ratio * 100)}%
+                  </span>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="rounded bg-black/25 px-2 py-1 text-[10px] text-[#8a7e69]">
+              Barren ground — plant flora below to shape this habitat.
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Habitat Maturation Gauge */}
@@ -119,7 +216,6 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           rightText={`${Math.round(enclosure.agePct)}%`}
         />
 
-        {/* Stage milestone pips */}
         <div className="mt-1.5 grid grid-cols-4 gap-1 text-center text-[9px]">
           {MATURATION_STAGE_ORDER.map((st) => (
             <div
@@ -137,7 +233,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
         <div className="mt-2 flex items-center justify-between text-[11px]">
           <span className="text-[#a89b84]">
-            Growth Rate:{' '}
+            Growth:{' '}
             <strong className="font-mono-gauge text-emerald-300">
               {metrics.growthRateMultiplier.toFixed(2)}x
             </strong>{' '}
@@ -158,6 +254,63 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </div>
       </div>
 
+      {/* Interactive Flora Sculpting Palette */}
+      <div className="iron-inset rounded-lg p-2.5">
+        <div className="mb-1.5 flex items-center justify-between">
+          <h3 className="font-display text-[11px] font-bold tracking-wider text-amber-200 uppercase">
+            Plant &amp; Sculpt Flora
+          </h3>
+          <span className="text-[10px] text-[#9b8e78]">Updates habitat live</span>
+        </div>
+        <div className="grid grid-cols-1 gap-1.5">
+          {FLORA_TABLE.map((fl) => {
+            const count = enclosure.flora?.[fl.id] ?? 0
+            const canAdd = habitat.totalPlants < MAX_ENCLOSURE_FLORA && state.cash >= fl.costCash
+            return (
+              <div
+                key={fl.id}
+                className="flex items-center justify-between rounded border border-[#b68737]/20 bg-[#0d1218]/90 px-2 py-1.5 text-[11px]"
+              >
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="text-sm leading-none">{fl.icon}</span>
+                  <div className="min-w-0">
+                    <div className="truncate font-semibold text-[#efe4d0]">{fl.name}</div>
+                    <div className="text-[9px] text-[#8f836e]">
+                      {fl.category} · ${fl.costCash}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-1">
+                  <button
+                    id={`remove-flora-${fl.id}`}
+                    type="button"
+                    disabled={count <= 0}
+                    onClick={() => onRemoveFlora(enclosure.id, fl.id)}
+                    title={`Remove 1 ${fl.name} (+$${Math.floor(fl.costCash * 0.5)} salvage)`}
+                    className="iron-btn flex h-6 w-6 items-center justify-center rounded text-red-300"
+                  >
+                    <Minus className="h-3 w-3" />
+                  </button>
+                  <span className="font-mono-gauge w-5 text-center text-[11px] font-bold text-amber-200">
+                    {count}
+                  </span>
+                  <button
+                    id={`add-flora-${fl.id}`}
+                    type="button"
+                    disabled={!canAdd}
+                    onClick={() => onAddFlora(enclosure.id, fl.id)}
+                    title={`Plant 1 ${fl.name} ($${fl.costCash})`}
+                    className="iron-btn flex h-6 w-6 items-center justify-center rounded text-emerald-300"
+                  >
+                    <Plus className="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+
       {/* Containment Integrity & Comfort Status */}
       <div className="iron-inset rounded-lg p-2.5">
         <VacuumTubeBar
@@ -168,7 +321,6 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           rightText={enclosure.isBreached ? 'BREACHED (0%)' : `${Math.round(enclosure.integrity)}%`}
         />
 
-        {/* Comfort / Agitation readout */}
         <div className="mt-2">
           {enclosure.isBreached ? (
             <div className="flex items-start gap-2 rounded border border-red-500/60 bg-red-950/60 p-2 text-[11px] text-red-200">
@@ -247,10 +399,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <div>
             <div className="flex items-center gap-2.5">
               <div
-                className="flex h-10 w-10 items-center justify-center rounded-full border-2 bg-[#0d1218] text-xl"
+                className="flex h-10 w-10 items-center justify-center rounded-full border-2 bg-[#0d1218]"
                 style={{ borderColor: species.accentColor }}
               >
-                {species.icon}
+                <SpeciesIcon speciesId={species.id} size="lg" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="truncate text-xs font-bold text-[#f3e8d2]">
@@ -320,7 +472,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                       className="iron-btn flex items-center justify-between rounded px-2.5 py-1.5 text-left text-[11px]"
                     >
                       <span className="flex items-center gap-1.5">
-                        <span>{sp.icon}</span>
+                        <SpeciesIcon speciesId={sp.id} size="sm" />
                         <span className="font-semibold text-[#f1e6d2]">{cr.nickname}</span>
                         <span className="text-[10px] text-[#9b8e78]">({sp.name})</span>
                       </span>

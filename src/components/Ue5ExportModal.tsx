@@ -1,12 +1,18 @@
 import React, { useState } from 'react'
 import { Download, X } from 'lucide-react'
-import { ENCLOSURE_UPGRADES_TABLE, FUSION_RECIPES_TABLE, SPECIES_TABLE } from '../data'
+import {
+  ENCLOSURE_UPGRADES_TABLE,
+  FLORA_TABLE,
+  FUSION_RECIPES_TABLE,
+  HABITAT_CLASSIFICATIONS_TABLE,
+  SPECIES_TABLE,
+} from '../data'
 
 interface Ue5ExportModalProps {
   onClose: () => void
 }
 
-type TableKey = 'species' | 'fusionRecipes' | 'enclosureUpgrades'
+type TableKey = 'species' | 'fusionRecipes' | 'enclosureUpgrades' | 'flora' | 'habitats'
 
 const TABLES: Record<TableKey, { label: string; filename: string; data: readonly unknown[] }> = {
   species: {
@@ -23,6 +29,16 @@ const TABLES: Record<TableKey, { label: string; filename: string; data: readonly
     label: 'DT_EnclosureUpgrades',
     filename: 'DT_EnclosureUpgrades.json',
     data: ENCLOSURE_UPGRADES_TABLE,
+  },
+  flora: {
+    label: 'DT_Flora',
+    filename: 'DT_Flora.json',
+    data: FLORA_TABLE,
+  },
+  habitats: {
+    label: 'DT_Habitats',
+    filename: 'DT_HabitatClassifications.json',
+    data: HABITAT_CLASSIFICATIONS_TABLE,
   },
 }
 
