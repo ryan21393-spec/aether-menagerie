@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import {
   AlertTriangle,
+  BookOpen,
   Coins,
   Database,
   FastForward,
@@ -178,6 +179,20 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Instruction Manual PDF Download */}
+        <a
+          id="download-manual-pdf"
+          href="/Aether_Menagerie_Instruction_Manual.pdf"
+          download="Aether_Menagerie_Instruction_Manual.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Download Illustrated Warden's Instruction Manual (PDF)"
+          className="iron-btn flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-medium text-[#d8cab1]"
+        >
+          <BookOpen className="h-3.5 w-3.5 text-amber-400" />
+          <span className="hidden xl:inline">Manual</span>
+        </a>
 
         {/* UE5 Data Export */}
         <button
