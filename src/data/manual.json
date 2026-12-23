@@ -1,0 +1,120 @@
+[
+  {
+    "Name": "manual_basics",
+    "id": "basics",
+    "title": "Park Basics, Controls & Day/Night Cycle",
+    "icon": "🧭",
+    "summary": "Navigate your 2.5D arcanepunk estate, manage the 30-minute day/night rhythm, and toggle fullscreen or holiday ambiance.",
+    "bullets": [
+      "Camera: Click-drag anywhere on the map to pan; use the mouse wheel to smoothly zoom from 48% to 265%, or click Zoom In inside the Inspector.",
+      "Day/Night Cycle: 1 full in-game day equals 30 real-world minutes at 1x speed (20 min daylight + 10 min twilight/night with glowing lamps, bioluminescent flora, and Wisps). Use 5x, 20x, or +10 Days to fast-forward.",
+      "Fullscreen & Holiday Mode: Toggle Fullscreen in the top-right bar (Esc also exits cleanly). Activate the Christmas toggle for festive lights, snowfall, and periodic Santa sleigh gift drops (5 min first visit, then every 15 min)."
+    ]
+  },
+  {
+    "Name": "manual_enclosures",
+    "id": "enclosures",
+    "title": "Enclosures, Maturation & Dynamic Habitats",
+    "icon": "🌿",
+    "summary": "Sculpt biomes with 8 distinct plant types and mature enclosures from Sapling to Ancient to satisfy demanding specimens.",
+    "bullets": [
+      "Tiers: Sanctuary Paddocks welcome public guests (Appeal minus Dread); Arcane Conservatories blend research & viewing; Supermax Vaults exclude guests and pay Admiralty Defense Contracts at 100% integrity.",
+      "Maturation: New enclosures start at Sapling (0%) and grow through Young (26–60%), Mature (61–90%), and Ancient (91–100%). Inject Soil Cores (+25%) or install Piston Soil Aerators & Aether Misters.",
+      "Dynamic Classification: Planting flora shifts each enclosure's live Habitat Name & Type (Meadow, Forest/Old-Growth, Wetland/Marsh, Mycelial Grotto, Blighted Thicket, or Mixed Arboretum)."
+    ]
+  },
+  {
+    "Name": "manual_health",
+    "id": "health",
+    "title": "Fauna Health, Diets & Physical Aging",
+    "icon": "💚",
+    "summary": "Keep every creature Thriving by balancing habitat match, park condition, and life-stage progression.",
+    "bullets": [
+      "Weighted Health: Computed from Environment (45%), Zoo State (30%), and Balance (25%), yielding Degraded, Normal, Healthy, or Thriving visual states on the canvas.",
+      "Environmental Harm & Herbivore Foraging: Mismatched or sparse habitats steadily drain health; herbivores (like Brasshorn Fawns & Pegasus) suffer reduced grazing recovery until proper flora is planted.",
+      "Aging & Evolution: Creatures age through Juvenile → Adolescent → Adult → Elder (Automatons advance through Prototype → Clockwork → Brass-Forged → Grand Relic), visibly growing dorsal spikes (Dragons/Armored), wider wings (Pegasus/Avian), fins, or radiant rune auras."
+    ]
+  },
+  {
+    "Name": "manual_weather",
+    "id": "weather",
+    "title": "Dynamic Weather & Storms",
+    "icon": "⛈️",
+    "summary": "Weather cycles naturally across Clear Skies, Misty Rain, Lightning Storms, and Aether Plasma Storms (or override manually in the top bar).",
+    "bullets": [
+      "Misty Rain hydrates enclosure water basins faster (+20% hydration) while slightly raising Automaton corrosion maintenance.",
+      "Lightning Storms agitate Volatile & Supermax enclosures (+38% drain) but supercharge Automatons and boost Research Point telemetry (+22% RP).",
+      "Aether Plasma Storms unleash indigo-magenta plasma arcs, empowering Spirit/Wisp creatures (+40% RP) while heavily stressing unshielded Supermax containment."
+    ]
+  },
+  {
+    "Name": "manual_expeditions",
+    "id": "expeditions",
+    "title": "1-Day Expeditions & Interactive Expedition Map",
+    "icon": "🧭",
+    "summary": "Dispatch HMS Brasswind on 1-day runs (30 min at 1x) and optionally pilot the rover manually across wild terrain.",
+    "bullets": [
+      "Click Open Expedition Map (or click the airship while underway) to steer your expedition rover across a zoomable procedural map.",
+      "Click wild flora nodes to harvest free plants for your enclosures, capture wild creatures, and salvage brass relics for the Automaton Foundry.",
+      "Even if you return to the park, expeditions automatically complete at the end of 1 in-game day with a guaranteed baseline haul plus everything you manually collected."
+    ]
+  },
+  {
+    "Name": "manual_arena",
+    "id": "arena",
+    "title": "Training Arena (Creature vs. Creature)",
+    "icon": "⚔️",
+    "summary": "Build a Training Arena ($420) to pit two owned creatures against each other in animated sparring bouts.",
+    "bullets": [
+      "Combat stats (Attack, Defense, Speed) scale with species data, life stage, Magic/Genetic customizations, and unlocked Arena abilities.",
+      "Winners and runners-up earn XP, permanent stat growth, Research Points, and spectator Cash purses (non-Supermax bouts).",
+      "Caution: Pitting stressed or Supermax creatures into tough bouts can spike agitation and containment drain if they lose."
+    ]
+  },
+  {
+    "Name": "manual_shows",
+    "id": "shows",
+    "title": "Show Amphitheater (SeaWorld-Style Exhibits)",
+    "icon": "🎭",
+    "summary": "Build a Show Amphitheater ($480) to stage live performances starring your highest-Appeal creatures.",
+    "bullets": [
+      "Sanctuary stars (especially Aether Pegasus & Bioluminescent Wisps) deliver reliable Ticket Cash and Park Appeal boosts with zero danger.",
+      "Research creatures earn higher payouts plus Research Points.",
+      "High-Risk Spectacles: Starring an agitated, Volatile, or Supermax creature (such as a Crucible Dragon or Dracopegasus) multiplies payouts dramatically—but risks crowd panic and containment drain!"
+    ]
+  },
+  {
+    "Name": "manual_synthesis",
+    "id": "synthesis",
+    "title": "Synthesis Lab, Magic/Genetics, Chimeras & Automatons",
+    "icon": "🧬",
+    "summary": "Fuse cross-species Chimeras with dual Magic & Genetic customization, or craft synthetic clockwork Automatons in the Foundry.",
+    "bullets": [
+      "Dual Customization: During fusion, optionally layer a Magic Infusion (Pyre, Frost, Volt, Plasma, Verdant, Umbral) and Genetic Splices (Plating, Swift, Apex Muscle, Hardy, Calming, Giant Frame) while watching the live Synthesis Stability meter.",
+      "Cross-Species Chimeras: Fuse incompatible lineages—including the signature Aether Pegasus × Crucible Dragon recipe—to birth a Dracopegasus (or procedural hybrid) with blended visuals and inherited abilities.",
+      "Automaton Foundry: Craft Brasswork Hounds, Aether-Lens Owls, and Dread-Engine Colossi using Cash, RP, and Expedition Salvage."
+    ]
+  },
+  {
+    "Name": "manual_audio",
+    "id": "audio",
+    "title": "Aether Phonograph & Fanfare Layer",
+    "icon": "🎵",
+    "summary": "Drop custom audio tracks into public/music/ subfolders for automatic playlists and layered celebratory fanfares.",
+    "bullets": [
+      "Ambient Playlists: Drop .mp3, .ogg, .wav, or .m4a tracks into public/music/Sanctuary/, Research/, Supermax/, or any new subfolder.",
+      "Fanfare Channel: Drop short celebration stingers into public/music/Fanfare/. Fanfares never loop in ambient playlists; they layer over background music with automatic volume ducking on births, wins, shows, gifts, and discoveries."
+    ]
+  },
+  {
+    "Name": "manual_tilepacks",
+    "id": "tilepacks",
+    "title": "Switchable Tile Packs, Dev Editor & UE 5.8 Export",
+    "icon": "🎨",
+    "summary": "Swap custom sprite packs live, customize creatures in the Dev Editor, and export clean Data Tables for Unreal Engine 5.8.",
+    "bullets": [
+      "Tile Packs: Drop PNG/WebP sprite folders into public/tilepacks/<pack-name>/ (see public/tilepacks/README.md) and switch packs live in Settings. Any missing sprite seamlessly falls back to procedural rendering.",
+      "Dev Creature Editor (Settings): Create new species or creature types at runtime with a live Canvas morph preview and Export JSON/CSV for Unreal Engine 5.8."
+    ]
+  }
+]

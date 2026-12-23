@@ -1,0 +1,114 @@
+{
+  "decorations": [
+    {
+      "Name": "holiday_pine",
+      "id": "holiday_pine",
+      "name": "Gilded Yule Pine",
+      "icon": "🎄",
+      "placement": "both",
+      "accentColor": "#22c55e",
+      "description": "Glowing decorated evergreen strung with warm Victorian fairy bulbs."
+    },
+    {
+      "Name": "candy_lamp",
+      "id": "candy_lamp",
+      "name": "Candy-Cane Gaslamp",
+      "icon": "🍬",
+      "placement": "park",
+      "accentColor": "#f43f5e",
+      "description": "Striped peppermint wrought-iron lamppost casting cozy amber light."
+    },
+    {
+      "Name": "gingerbread_shelter",
+      "id": "gingerbread_shelter",
+      "name": "Gingerbread Gazebo",
+      "icon": "🏠",
+      "placement": "enclosure",
+      "accentColor": "#d97706",
+      "description": "Frosted Victorian pavilion adorned with icing eaves and warm hearth glow."
+    },
+    {
+      "Name": "snowglobe_fountain",
+      "id": "snowglobe_fountain",
+      "name": "Snowglobe Aether Fountain",
+      "icon": "🔮",
+      "placement": "both",
+      "accentColor": "#38bdf8",
+      "description": "Glass-domed swirling snow basin humming with brass clockwork chimes."
+    },
+    {
+      "Name": "brass_nutcracker",
+      "id": "brass_nutcracker",
+      "name": "Brass Nutcracker Sentinel",
+      "icon": "💂",
+      "placement": "park",
+      "accentColor": "#eab308",
+      "description": "Ceremonial crimson-and-gold automaton guard flanking park walkways."
+    },
+    {
+      "Name": "ice_sculpture",
+      "id": "ice_sculpture",
+      "name": "Crystalline Ice Sculpture",
+      "icon": "❄️",
+      "placement": "both",
+      "accentColor": "#67e8f9",
+      "description": "Frost-carved mythical crest refracting gaslight into winter prisms."
+    }
+  ],
+  "skins": [
+    {
+      "Name": "santa_hat_scarf",
+      "id": "santa_hat_scarf",
+      "name": "Santa Hat & Crimson Scarf",
+      "icon": "🎅",
+      "accentColor": "#ef4444",
+      "visualTag": "santa_hat",
+      "description": "Velvet Santa cap with fluffy trim and a cozy holiday ribbon."
+    },
+    {
+      "Name": "festive_antlers",
+      "id": "festive_antlers",
+      "name": "Gilded Reindeer Antlers",
+      "icon": "🦌",
+      "accentColor": "#f59e0b",
+      "visualTag": "festive_antlers",
+      "description": "Ornamental brass reindeer antlers strung with glowing mini bells."
+    },
+    {
+      "Name": "peppermint_aura",
+      "id": "peppermint_aura",
+      "name": "Peppermint Swirl Aura",
+      "icon": "🍭",
+      "accentColor": "#fb7185",
+      "visualTag": "peppermint_aura",
+      "description": "Sparkling red-and-white sugar-frost halo orbiting the specimen."
+    },
+    {
+      "Name": "garland_collar",
+      "id": "garland_collar",
+      "name": "Holly Garland Collar",
+      "icon": "🎀",
+      "accentColor": "#22c55e",
+      "visualTag": "garland_collar",
+      "description": "Braided evergreen holly collar dotted with bright winter berries."
+    },
+    {
+      "Name": "frostfire_coat",
+      "id": "frostfire_coat",
+      "name": "Winter Frostfire Tint",
+      "icon": "❄️",
+      "accentColor": "#38bdf8",
+      "visualTag": "frostfire_coat",
+      "description": "Silvery aurora frost coat (turns Lantern Wisps into sparkling glacial-gold flames!)."
+    },
+    {
+      "Name": "tinsel_plating",
+      "id": "tinsel_plating",
+      "name": "Gilded Tinsel Trim",
+      "icon": "✨",
+      "accentColor": "#fde047",
+      "visualTag": "tinsel_plating",
+      "description": "Shimmering brass-and-gold holiday trim suited to constructs and apex beasts."
+    }
+  ]
+}

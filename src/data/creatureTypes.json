@@ -1,0 +1,142 @@
+[
+  {
+    "Name": "Beast",
+    "id": "Beast",
+    "name": "Beast",
+    "primaryColor": "#b88644",
+    "accentColor": "#d9a252",
+    "defaultDiet": "herbivore",
+    "preferredHabitat": "Meadow",
+    "weatherSynergy": "clear",
+    "morphProfile": "beast_pastoral",
+    "morphFlags": {
+      "dorsalSpikes": false,
+      "wingspan": false,
+      "fins": false,
+      "maneCoat": true,
+      "arcaneAura": false,
+      "clockworkChassis": false
+    },
+    "description": "Pastoral and apex terrestrial mammals that develop broader builds, thick manes, and grand antlers as they age."
+  },
+  {
+    "Name": "Spirit",
+    "id": "Spirit",
+    "name": "Spirit",
+    "primaryColor": "#14b8a6",
+    "accentColor": "#38f2e6",
+    "defaultDiet": "omnivore",
+    "preferredHabitat": "Mycelial Grotto",
+    "weatherSynergy": "plasma_storm",
+    "morphProfile": "arcane_wisp",
+    "morphFlags": {
+      "dorsalSpikes": false,
+      "wingspan": false,
+      "fins": false,
+      "maneCoat": false,
+      "arcaneAura": true,
+      "clockworkChassis": false
+    },
+    "description": "Aetheric lanterns and spectral wisps whose cores burn hotter with orbiting rune rings in elder age."
+  },
+  {
+    "Name": "Elemental",
+    "id": "Elemental",
+    "name": "Elemental",
+    "primaryColor": "#ea580c",
+    "accentColor": "#f59e0b",
+    "defaultDiet": "omnivore",
+    "preferredHabitat": "Forest",
+    "weatherSynergy": "lightning_storm",
+    "morphProfile": "armored_draconic",
+    "morphFlags": {
+      "dorsalSpikes": true,
+      "wingspan": false,
+      "fins": false,
+      "maneCoat": false,
+      "arcaneAura": true,
+      "clockworkChassis": false
+    },
+    "description": "Crucible-born fire, stone, and storm entities developing jagged dorsal ridges and crackling energy arcs."
+  },
+  {
+    "Name": "Abyssal",
+    "id": "Abyssal",
+    "name": "Abyssal",
+    "primaryColor": "#be123c",
+    "accentColor": "#f43f5e",
+    "defaultDiet": "carnivore",
+    "preferredHabitat": "Blighted Thicket",
+    "weatherSynergy": "plasma_storm",
+    "morphProfile": "aquatic_amphibious",
+    "morphFlags": {
+      "dorsalSpikes": true,
+      "wingspan": false,
+      "fins": true,
+      "maneCoat": false,
+      "arcaneAura": true,
+      "clockworkChassis": false
+    },
+    "description": "Deep-trench predators and void anomalies that unfurl luminous frills, fins, and dread spikes."
+  },
+  {
+    "Name": "Automaton",
+    "id": "Automaton",
+    "name": "Automaton",
+    "primaryColor": "#9a6f2e",
+    "accentColor": "#fbbf24",
+    "defaultDiet": "synthetic",
+    "preferredHabitat": "Mixed Arboretum",
+    "weatherSynergy": "lightning_storm",
+    "morphProfile": "automaton_chassis",
+    "morphFlags": {
+      "dorsalSpikes": true,
+      "wingspan": false,
+      "fins": false,
+      "maneCoat": false,
+      "arcaneAura": true,
+      "clockworkChassis": true
+    },
+    "description": "Synthetic clockwork constructs forged in the Foundry; evolve through Prototype, Clockwork, Brass-Forged, and Grand Relic refits."
+  },
+  {
+    "Name": "Pegasus",
+    "id": "Pegasus",
+    "name": "Pegasus",
+    "primaryColor": "#e2e8f0",
+    "accentColor": "#7dd3fc",
+    "defaultDiet": "herbivore",
+    "preferredHabitat": "Meadow",
+    "weatherSynergy": "clear",
+    "morphProfile": "avian_winged",
+    "morphFlags": {
+      "dorsalSpikes": false,
+      "wingspan": true,
+      "fins": false,
+      "maneCoat": true,
+      "arcaneAura": true,
+      "clockworkChassis": false
+    },
+    "description": "Airborne equine marvels with high Speed and Show Appeal; wingspan widens and tail plumes glow with radiant sky-light as they mature."
+  },
+  {
+    "Name": "Dragon",
+    "id": "Dragon",
+    "name": "Dragon",
+    "primaryColor": "#b91c1c",
+    "accentColor": "#fb923c",
+    "defaultDiet": "carnivore",
+    "preferredHabitat": "Blighted Thicket",
+    "weatherSynergy": "lightning_storm",
+    "morphProfile": "armored_draconic",
+    "morphFlags": {
+      "dorsalSpikes": true,
+      "wingspan": true,
+      "fins": false,
+      "maneCoat": false,
+      "arcaneAura": true,
+      "clockworkChassis": false
+    },
+    "description": "Apex draconic sovereigns with devastating Power and Armor; sprout prominent dorsal back spikes, sharp horns, and heavy scales across life stages."
+  }
+]

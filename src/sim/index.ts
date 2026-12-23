@@ -1,4 +1,5 @@
 export * from './types'
 export * from './config'
+export * from './creatureLogic'
 export * from './engine'
 export * from './storage'

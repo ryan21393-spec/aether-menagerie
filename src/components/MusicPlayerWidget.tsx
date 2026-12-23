@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
+  Bell,
+  BellOff,
   ChevronDown,
   ChevronUp,
   Music,
@@ -14,10 +16,12 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { MUSIC_PLAYLISTS, type MusicTrack } from 'virtual:music-manifest'
+import { audioBus } from '../systems/audioBus'
 
 type LoopMode = 'playlist' | 'track' | 'off'
 
 export const MusicPlayerWidget: React.FC = () => {
+  // Fanfare/ is automatically excluded from MUSIC_PLAYLISTS by vite.config.ts (3.2)
   const folderNames = useMemo(() => {
     const keys = Object.keys(MUSIC_PLAYLISTS)
     return keys.length > 0 ? keys : ['Sanctuary', 'Research', 'Supermax']
@@ -30,7 +34,10 @@ export const MusicPlayerWidget: React.FC = () => {
   const [loopMode, setLoopMode] = useState<LoopMode>('playlist')
   const [volume, setVolume] = useState(0.55)
   const [muted, setMuted] = useState(false)
-  const [collapsed, setCollapsed] = useState(false)
+  const [ducked, setDucked] = useState(false)
+  const [fanfareMuted, setFanfareMuted] = useState(() => audioBus.isFanfareMuted())
+  const [fanfareVol, setFanfareVol] = useState(() => audioBus.getFanfareVolume())
+  const [collapsed, setCollapsed] = useState(true)
   const [playbackError, setPlaybackError] = useState<string | null>(null)
 
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -39,14 +46,27 @@ export const MusicPlayerWidget: React.FC = () => {
   const safeIndex = tracks.length > 0 ? trackIndex % tracks.length : 0
   const currentTrack: MusicTrack | null = tracks[safeIndex] ?? null
 
-  // Sync volume & mute to <audio>
+  // Subscribe to Fanfare ducking & pref updates
+  useEffect(() => {
+    const unsubDuck = audioBus.subscribeDucking((isDucked) => setDucked(isDucked))
+    const unsubPrefs = audioBus.subscribePrefs(() => {
+      setFanfareMuted(audioBus.isFanfareMuted())
+      setFanfareVol(audioBus.getFanfareVolume())
+    })
+    return () => {
+      unsubDuck()
+      unsubPrefs()
+    }
+  }, [])
+
+  // Sync volume + automatic Fanfare BGM ducking to <audio>
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
-    audio.volume = muted ? 0 : volume
-  }, [volume, muted])
+    const baseVol = muted ? 0 : volume
+    audio.volume = ducked ? baseVol * 0.3 : baseVol
+  }, [volume, muted, ducked])
 
-  // Load track source cleanly when folder/track changes
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
@@ -63,9 +83,7 @@ export const MusicPlayerWidget: React.FC = () => {
       audio.load()
     }
     if (isPlaying) {
-      audio.play().catch(() => {
-        setIsPlaying(false)
-      })
+      audio.play().catch(() => setIsPlaying(false))
     }
   }, [currentTrack, isPlaying])
 
@@ -73,10 +91,7 @@ export const MusicPlayerWidget: React.FC = () => {
     setSelectedFolder(folder)
     setTrackIndex(0)
     setPlaybackError(null)
-    const nextTracks = MUSIC_PLAYLISTS[folder] ?? []
-    if (nextTracks.length === 0) {
-      setIsPlaying(false)
-    }
+    if ((MUSIC_PLAYLISTS[folder] ?? []).length === 0) setIsPlaying(false)
   }
 
   const handleTogglePlay = () => {
@@ -103,17 +118,14 @@ export const MusicPlayerWidget: React.FC = () => {
     if (tracks.length === 0) return 0
     if (shuffle && tracks.length > 1) {
       let next = safeIndex
-      while (next === safeIndex) {
-        next = Math.floor(Math.random() * tracks.length)
-      }
+      while (next === safeIndex) next = Math.floor(Math.random() * tracks.length)
       return next
     }
     return (safeIndex + direction + tracks.length) % tracks.length
   }
 
   const handleNext = () => {
-    if (tracks.length === 0) return
-    setTrackIndex(pickNextIndex(1))
+    if (tracks.length > 0) setTrackIndex(pickNextIndex(1))
   }
 
   const handlePrev = () => {
@@ -171,17 +183,16 @@ export const MusicPlayerWidget: React.FC = () => {
             onChange={(e) => handleFolderChange(e.target.value)}
             className="rounded border border-[#b68737]/45 bg-[#0d1218] px-1.5 py-0.5 text-[11px] font-semibold text-amber-200 focus:border-amber-400 focus:outline-none"
           >
-            {folderNames.map((folder) => {
-              const count = (MUSIC_PLAYLISTS[folder] ?? []).length
-              return (
-                <option key={folder} value={folder}>
-                  {folder} ({count})
-                </option>
-              )
-            })}
+            {folderNames.map((folder) => (
+              <option key={folder} value={folder}>
+                {folder} ({(MUSIC_PLAYLISTS[folder] ?? []).length})
+              </option>
+            ))}
           </select>
-
-          <span className="truncate text-[11px] text-[#cbbda4]" title={currentTrack?.name ?? 'No tracks in folder'}>
+          <span
+            className="truncate text-[11px] text-[#cbbda4]"
+            title={currentTrack?.name ?? 'No tracks in folder'}
+          >
             {currentTrack ? currentTrack.name : 'No tracks in folder'}
           </span>
         </div>
@@ -189,75 +200,61 @@ export const MusicPlayerWidget: React.FC = () => {
         <button
           type="button"
           onClick={() => setCollapsed((v) => !v)}
-          title={collapsed ? 'Expand Aether Phonograph' : 'Collapse Aether Phonograph'}
+          title={collapsed ? 'Expand Phonograph & Fanfare Controls' : 'Collapse Phonograph'}
           className="iron-btn flex h-5 w-5 shrink-0 items-center justify-center rounded text-amber-200"
         >
-          {collapsed ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+          {collapsed ? <ChevronDown className="h-3 w-3" /> : <ChevronUp className="h-3 w-3" />}
         </button>
       </div>
 
-      {/* Expandable Transport & Volume Controls */}
       {!collapsed && (
         <div className="border-t border-[#b68737]/30 px-2.5 py-2">
           <div className="flex items-center justify-between gap-2">
-            {/* Transport Buttons */}
             <div className="flex items-center gap-1">
               <button
-                id="music-prev-btn"
                 type="button"
                 disabled={tracks.length === 0}
                 onClick={handlePrev}
-                title="Previous Track"
-                className="iron-btn flex h-6 w-6 items-center justify-center rounded text-[#e8dfd0]"
+                className="iron-btn flex h-6 w-6 items-center justify-center rounded"
               >
                 <SkipBack className="h-3 w-3" />
               </button>
-
               <button
-                id="music-play-btn"
                 type="button"
                 disabled={tracks.length === 0}
                 onClick={handleTogglePlay}
-                title={isPlaying ? 'Pause' : 'Play'}
                 className="brass-btn flex h-6 w-7 items-center justify-center rounded"
               >
                 {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
               </button>
-
               <button
-                id="music-next-btn"
                 type="button"
                 disabled={tracks.length === 0}
                 onClick={handleNext}
-                title="Next Track"
-                className="iron-btn flex h-6 w-6 items-center justify-center rounded text-[#e8dfd0]"
+                className="iron-btn flex h-6 w-6 items-center justify-center rounded"
               >
                 <SkipForward className="h-3 w-3" />
               </button>
-
               <button
-                id="music-shuffle-btn"
                 type="button"
                 onClick={() => setShuffle((v) => !v)}
-                title={shuffle ? 'Shuffle: ON' : 'Shuffle: OFF'}
-                className={`ml-0.5 flex h-6 w-6 items-center justify-center rounded border text-[11px] transition ${
+                title="Toggle Shuffle"
+                className={`ml-0.5 flex h-6 w-6 items-center justify-center rounded border ${
                   shuffle
                     ? 'border-cyan-400/70 bg-cyan-500/20 text-cyan-200'
-                    : 'border-[#b68737]/35 bg-[#121820] text-[#9b8e77] hover:text-amber-200'
+                    : 'border-[#b68737]/35 bg-[#121820] text-[#9b8e77]'
                 }`}
               >
                 <Shuffle className="h-3 w-3" />
               </button>
-
               <button
-                id="music-loop-btn"
                 type="button"
                 onClick={cycleLoopMode}
                 title={`Loop: ${loopMode}`}
-                className={`flex h-6 w-6 items-center justify-center rounded border text-[11px] transition ${
+                className={`flex h-6 w-6 items-center justify-center rounded border ${
                   loopMode !== 'off'
                     ? 'border-amber-400/70 bg-amber-500/20 text-amber-200'
-                    : 'border-[#b68737]/35 bg-[#121820] text-[#9b8e77] hover:text-amber-200'
+                    : 'border-[#b68737]/35 bg-[#121820] text-[#9b8e77]'
                 }`}
               >
                 {loopMode === 'track' ? (
@@ -268,14 +265,12 @@ export const MusicPlayerWidget: React.FC = () => {
               </button>
             </div>
 
-            {/* Volume Control */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               <button
-                id="music-mute-btn"
                 type="button"
                 onClick={() => setMuted((v) => !v)}
-                title={muted ? 'Unmute' : 'Mute'}
-                className="text-amber-300/90 hover:text-amber-200"
+                className="text-amber-300"
+                title="Mute Background Music"
               >
                 {muted || volume === 0 ? (
                   <VolumeX className="h-3.5 w-3.5 text-red-300" />
@@ -284,7 +279,6 @@ export const MusicPlayerWidget: React.FC = () => {
                 )}
               </button>
               <input
-                id="music-volume-slider"
                 type="range"
                 min={0}
                 max={1}
@@ -295,31 +289,51 @@ export const MusicPlayerWidget: React.FC = () => {
                   setVolume(v)
                   if (v > 0 && muted) setMuted(false)
                 }}
-                aria-label="Music volume"
-                className="h-1.5 w-16 cursor-pointer accent-amber-400"
+                className="h-1.5 w-14 cursor-pointer accent-amber-400"
+              />
+            </div>
+          </div>
+
+          {/* Dedicated Fanfare Audio Channel Controls (3.2) */}
+          <div className="mt-2 flex items-center justify-between border-t border-[#b68737]/20 pt-1.5 text-[10px]">
+            <span className="flex items-center gap-1 text-[#b7aa92]">
+              Fanfare Layer ({audioBus.getFanfareCount()} clips)
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                id="fanfare-mute-btn"
+                type="button"
+                onClick={() => audioBus.toggleFanfareMute()}
+                title={fanfareMuted ? 'Unmute Fanfare Layer' : 'Mute Fanfare Layer'}
+                className="text-cyan-300 hover:text-cyan-200"
+              >
+                {fanfareMuted ? (
+                  <BellOff className="h-3.5 w-3.5 text-red-300" />
+                ) : (
+                  <Bell className="h-3.5 w-3.5" />
+                )}
+              </button>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={fanfareMuted ? 0 : fanfareVol}
+                onChange={(e) => audioBus.setFanfareVolume(Number(e.target.value))}
+                aria-label="Fanfare volume"
+                className="h-1.5 w-14 cursor-pointer accent-cyan-400"
               />
             </div>
           </div>
 
           {tracks.length === 0 ? (
             <div className="mt-1.5 text-[10px] text-[#8d816c]">
-              Drop <span className="font-mono-gauge text-[#b7aa92]">.mp3/.ogg/.wav/.m4a</span> into{' '}
-              <span className="font-mono-gauge text-cyan-300/90">
-                public/music/{selectedFolder}/
-              </span>
+              Drop audio into <span className="font-mono-gauge text-cyan-300/90">public/music/{selectedFolder}/</span> or{' '}
+              <span className="font-mono-gauge text-amber-300/90">Fanfare/</span>
             </div>
           ) : playbackError ? (
             <div className="mt-1 text-[10px] text-amber-300">{playbackError}</div>
-          ) : (
-            <div className="mt-1 flex items-center justify-between text-[10px] text-[#8d816c]">
-              <span>
-                Track {safeIndex + 1}/{tracks.length}
-              </span>
-              <span>
-                {shuffle ? 'Shuffle' : 'Order'} · Loop {loopMode}
-              </span>
-            </div>
-          )}
+          ) : null}
         </div>
       )}
     </div>

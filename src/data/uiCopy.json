@@ -1,0 +1,122 @@
+[
+  {
+    "Name": "toast_jump_days",
+    "id": "toast_jump_days",
+    "standard": "Simulated +10 in-game days.",
+    "sarcastic": "Fast-forwarded 10 days. Surely nothing exploded while we blinked."
+  },
+  {
+    "Name": "toast_reset_park",
+    "id": "toast_reset_park",
+    "standard": "Park reset to initial charter state.",
+    "sarcastic": "Erased all evidence of past containment oopsies. Fresh charter!"
+  },
+  {
+    "Name": "toast_built_enclosure",
+    "id": "toast_built_enclosure",
+    "standard": "Built {tier} enclosure at ({x}, {y}) — Sapling 0%.",
+    "sarcastic": "Slapped down a shiny {tier} box at ({x}, {y}). Dirt included free of charge."
+  },
+  {
+    "Name": "toast_built_structure",
+    "id": "toast_built_structure",
+    "standard": "Constructed {name} at ({x}, {y}).",
+    "sarcastic": "Built {name} at ({x}, {y}). Insurance adjusters are already sweating."
+  },
+  {
+    "Name": "toast_soil_core",
+    "id": "toast_soil_core",
+    "standard": "Soil Core applied: +25% habitat maturation!",
+    "sarcastic": "Injected glowing mystery dirt (+25% growth). Totally FDA approved."
+  },
+  {
+    "Name": "toast_upgrade_installed",
+    "id": "toast_upgrade_installed",
+    "standard": "Arcanepunk upgrade installed.",
+    "sarcastic": "Bolted more brass pipes onto the problem. Fingers crossed."
+  },
+  {
+    "Name": "toast_repaired",
+    "id": "toast_repaired",
+    "standard": "Containment integrity restored to 100%.",
+    "sarcastic": "Duct-taped the vault back to 100%. Looks sturdy enough."
+  },
+  {
+    "Name": "toast_adopted",
+    "id": "toast_adopted",
+    "standard": "Specimen adopted into Holding Bay.",
+    "sarcastic": "Another mouth to feed (or bolt down) delivered to the Holding Bay."
+  },
+  {
+    "Name": "toast_expedition_launch",
+    "id": "toast_expedition_launch",
+    "standard": "HMS Brasswind departed on a 1-day expedition! Click Open Map to pilot.",
+    "sarcastic": "HMS Brasswind floated off into questionable weather. Go pilot the rover before they get lost."
+  },
+  {
+    "Name": "toast_synthesis_done",
+    "id": "toast_synthesis_done",
+    "standard": "Synthesis complete: {name} delivered to Holding Bay!",
+    "sarcastic": "Science (and dubious ethics) prevailed: {name} is now waiting in the Bay!"
+  },
+  {
+    "Name": "toast_automaton_crafted",
+    "id": "toast_automaton_crafted",
+    "standard": "Forged Automaton {name} in the Foundry!",
+    "sarcastic": "Assembled {name} with only three leftover screws. Probably non-essential."
+  },
+  {
+    "Name": "toast_arena_complete",
+    "id": "toast_arena_complete",
+    "standard": "Arena Match finished! Winner: {winner} (+${cash}, +{rp} RP).",
+    "sarcastic": "{winner} stood victorious over the carnage (+${cash}, +{rp} RP). Crowd loved it."
+  },
+  {
+    "Name": "toast_show_complete",
+    "id": "toast_show_complete",
+    "standard": "Show complete! {star} drew {guests} guests (+${cash}, +{rp} RP).",
+    "sarcastic": "{star} dazzled {guests} gullible ticket-holders (+${cash}, +{rp} RP). Encore!"
+  },
+  {
+    "Name": "toast_show_incident",
+    "id": "toast_show_incident",
+    "standard": "Show incident! {star} startled the crowd—payout collected, integrity drained.",
+    "sarcastic": "Whoops! {star} gave the front row a souvenir trauma. We kept the ticket money though."
+  },
+  {
+    "Name": "toast_santa_visit",
+    "id": "toast_santa_visit",
+    "standard": "Santa's sleigh flew overhead and dropped 5 wrapped gifts across the park!",
+    "sarcastic": "A jolly trespasser in a flying sleigh littered 5 suspiciously festive boxes on our lawn!"
+  },
+  {
+    "Name": "toast_gift_opened",
+    "id": "toast_gift_opened",
+    "standard": "Unwrapped festive gift: {reward}!",
+    "sarcastic": "Ripped open Santa's contraband: {reward}!"
+  },
+  {
+    "Name": "toast_ability_unlocked",
+    "id": "toast_ability_unlocked",
+    "standard": "Ability Unlocked: {creature} learned {ability}!",
+    "sarcastic": "Great, {creature} just figured out {ability}. That's definitely fine."
+  },
+  {
+    "Name": "toast_task_complete",
+    "id": "toast_task_complete",
+    "standard": "Task complete: {title} (+${cash}, +{rp} RP)!",
+    "sarcastic": "Gold star for doing your job: {title} (+${cash}, +{rp} RP)."
+  },
+  {
+    "Name": "empty_holding_bay",
+    "id": "empty_holding_bay",
+    "standard": "Holding Bay is empty. Adopt, synthesize, craft an Automaton, or dispatch an expedition.",
+    "sarcastic": "Holding Bay is echoing with silence. Go acquire something pointy or luminous."
+  },
+  {
+    "Name": "health_warning_herbivore",
+    "id": "health_warning_herbivore",
+    "standard": "Sparse or mismatched flora is hindering herbivore grazing.",
+    "sarcastic": "Your herbivore refuses to eat bare dirt. Plant some actual greens, Warden."
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "name": "Victorian SDXL Sample",
+  "description": "Drop PNG/WebP sprites in subfolders matching README.md. Any missing sprite falls back to the procedural Canvas renderer."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "Name": "clear",
+    "id": "clear",
+    "name": "Clear Skies",
+    "icon": "☀️",
+    "skyTint": "rgba(0, 0, 0, 0)",
+    "ambientAlpha": 0,
+    "volatileDrainMultiplier": 1.0,
+    "researchBonusPct": 0,
+    "hydrationBonus": 0,
+    "automatonPowerBonus": 0,
+    "automatonRiskBonus": 0,
+    "arcaneEmpowerBonus": 0,
+    "description": "Fair Victorian skies with crisp visibility and balanced park conditions."
+  },
+  {
+    "Name": "rain",
+    "id": "rain",
+    "name": "Misty Rain",
+    "icon": "🌧️",
+    "skyTint": "rgba(30, 58, 95, 0.22)",
+    "ambientAlpha": 0.22,
+    "volatileDrainMultiplier": 0.95,
+    "researchBonusPct": 5,
+    "hydrationBonus": 20,
+    "automatonPowerBonus": 0,
+    "automatonRiskBonus": 6,
+    "arcaneEmpowerBonus": 0,
+    "description": "Gentle rainfall hydrates enclosure water basins faster (+20% hydration) while slightly raising Automaton corrosion upkeep."
+  },
+  {
+    "Name": "lightning_storm",
+    "id": "lightning_storm",
+    "name": "Lightning Storm",
+    "icon": "⛈️",
+    "skyTint": "rgba(18, 28, 48, 0.42)",
+    "ambientAlpha": 0.42,
+    "volatileDrainMultiplier": 1.38,
+    "researchBonusPct": 22,
+    "hydrationBonus": 25,
+    "automatonPowerBonus": 18,
+    "automatonRiskBonus": 12,
+    "arcaneEmpowerBonus": 12,
+    "description": "Forked lightning agitates Volatile/Supermax creatures (+38% drain) while supercharging Automatons & telemetry (+22% RP)."
+  },
+  {
+    "Name": "plasma_storm",
+    "id": "plasma_storm",
+    "name": "Aether Plasma Storm",
+    "icon": "⚡",
+    "skyTint": "rgba(49, 24, 92, 0.46)",
+    "ambientAlpha": 0.46,
+    "volatileDrainMultiplier": 1.55,
+    "researchBonusPct": 40,
+    "hydrationBonus": 0,
+    "automatonPowerBonus": 26,
+    "automatonRiskBonus": 18,
+    "arcaneEmpowerBonus": 25,
+    "description": "Arcanepunk indigo tempest crackling with cyan-magenta plasma arcs; empowers Wisps/Spirit entities (+40% RP) but heavily tests Supermax seals."
+  }
+]

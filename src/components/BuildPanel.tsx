@@ -1,12 +1,19 @@
 import React from 'react'
-import { Eye, Footprints, Hammer, Shield, Sparkles, Trash2 } from 'lucide-react'
+import { Eye, Footprints, Gift, Hammer, Shield, Sparkles, Swords, Theater, Trash2 } from 'lucide-react'
 import {
   classifyEnclosureHabitat,
   CONTAINMENT_TIER_ORDER,
   getMaturationStage,
   getSpeciesById,
+  HOLIDAY_DECORATIONS_TABLE,
 } from '../data'
-import { ENCLOSURE_BLUEPRINTS, PATH_COST, type ParkState } from '../sim'
+import {
+  AMPHITHEATER_COST_CASH,
+  ARENA_COST_CASH,
+  ENCLOSURE_BLUEPRINTS,
+  PATH_COST,
+  type ParkState,
+} from '../sim'
 import type { BuildTool } from './IsoParkCanvas'
 import { SpeciesIcon } from './SpeciesIcon'
 
@@ -25,10 +32,12 @@ export const BuildPanel: React.FC<BuildPanelProps> = ({
 }) => {
   const econ = state.lastDailySummary
   const enclosuresList = Object.values(state.enclosures)
+  const hasArena = state.tiles.some((t) => t.kind === 'arena')
+  const hasAmphitheater = state.tiles.some((t) => t.kind === 'amphitheater')
+  const ownedDecorEntries = Object.entries(state.holidayDecorInventory).filter(([, qty]) => qty > 0)
 
   return (
     <div className="flex flex-col gap-3">
-      {/* Tool mode selector */}
       <div className="flex items-center justify-between">
         <h2 className="font-display text-xs font-bold tracking-[0.12em] text-amber-200 uppercase">
           Park Construction
@@ -49,8 +58,7 @@ export const BuildPanel: React.FC<BuildPanelProps> = ({
         {CONTAINMENT_TIER_ORDER.map((tier) => {
           const bp = ENCLOSURE_BLUEPRINTS[tier]
           const isActive = tool.mode === 'build' && tool.tier === tier
-          const canAfford =
-            state.cash >= bp.costCash && state.researchPoints >= bp.costResearch
+          const canAfford = state.cash >= bp.costCash && state.researchPoints >= bp.costResearch
 
           return (
             <button
@@ -97,17 +105,75 @@ export const BuildPanel: React.FC<BuildPanelProps> = ({
                   )}
                 </div>
               </div>
-              <p className="mt-1.5 text-[11px] leading-snug text-[#a99c84]">{bp.description}</p>
-              <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#8d816c]">
-                <span>Starts at Sapling (0%) · Upkeep ${bp.baseUpkeep}/d</span>
-                {!canAfford && <span className="font-semibold text-red-400">Insufficient Funds</span>}
-              </div>
+              <p className="mt-1 text-[11px] leading-snug text-[#a99c84]">{bp.description}</p>
+              {!canAfford && (
+                <div className="mt-1 text-[10px] font-semibold text-red-400">Insufficient Funds</div>
+              )}
             </button>
           )
         })}
       </div>
 
-      {/* Path & Demolish Utility Tools */}
+      {/* Special Park Facilities: Training Arena & Show Amphitheater (3.3 & 3.5) */}
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          id="build-arena-btn"
+          type="button"
+          disabled={hasArena}
+          onClick={() =>
+            onSelectTool(
+              tool.mode === 'structure' && tool.kind === 'arena'
+                ? { mode: 'inspect' }
+                : { mode: 'structure', kind: 'arena' },
+            )
+          }
+          className={`flex flex-col rounded-md border p-2 text-left text-xs transition ${
+            tool.mode === 'structure' && tool.kind === 'arena'
+              ? 'border-amber-400 bg-amber-500/20 text-amber-100'
+              : 'border-[#b68737]/35 bg-[#121820] text-[#d5c7ae] hover:border-amber-400/65 disabled:opacity-50'
+          }`}
+        >
+          <div className="flex items-center justify-between font-bold">
+            <span className="flex items-center gap-1">
+              <Swords className="h-3.5 w-3.5 text-amber-400" /> Arena
+            </span>
+            <span className="font-mono-gauge text-[10px] text-amber-300">
+              {hasArena ? 'Built' : `$${ARENA_COST_CASH}`}
+            </span>
+          </div>
+          <span className="mt-0.5 text-[10px] text-[#9b8e78]">Creature sparring pit</span>
+        </button>
+
+        <button
+          id="build-amphitheater-btn"
+          type="button"
+          disabled={hasAmphitheater}
+          onClick={() =>
+            onSelectTool(
+              tool.mode === 'structure' && tool.kind === 'amphitheater'
+                ? { mode: 'inspect' }
+                : { mode: 'structure', kind: 'amphitheater' },
+            )
+          }
+          className={`flex flex-col rounded-md border p-2 text-left text-xs transition ${
+            tool.mode === 'structure' && tool.kind === 'amphitheater'
+              ? 'border-cyan-400 bg-cyan-500/20 text-cyan-100'
+              : 'border-[#b68737]/35 bg-[#121820] text-[#d5c7ae] hover:border-cyan-400/65 disabled:opacity-50'
+          }`}
+        >
+          <div className="flex items-center justify-between font-bold">
+            <span className="flex items-center gap-1">
+              <Theater className="h-3.5 w-3.5 text-cyan-400" /> Shows
+            </span>
+            <span className="font-mono-gauge text-[10px] text-cyan-300">
+              {hasAmphitheater ? 'Built' : `$${AMPHITHEATER_COST_CASH}`}
+            </span>
+          </div>
+          <span className="mt-0.5 text-[10px] text-[#9b8e78]">Live show amphitheater</span>
+        </button>
+      </div>
+
+      {/* Path & Demolish */}
       <div className="grid grid-cols-2 gap-2">
         <button
           id="build-path-btn"
@@ -145,7 +211,40 @@ export const BuildPanel: React.FC<BuildPanelProps> = ({
         </button>
       </div>
 
-      <div className="brass-divider my-0.5" />
+      {/* Holiday Decorations Inventory from Santa Gifts (3.12) */}
+      {ownedDecorEntries.length > 0 && (
+        <div className="iron-inset rounded-lg p-2.5">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-emerald-300 uppercase">
+            <Gift className="h-3 w-3 text-red-400" />
+            Holiday Decorations (Click to Place)
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {ownedDecorEntries.map(([decId, qty]) => {
+              const row = HOLIDAY_DECORATIONS_TABLE.find((d) => d.id === decId)
+              if (!row) return null
+              const active = tool.mode === 'holiday_decor' && tool.decorationId === decId
+              return (
+                <button
+                  key={decId}
+                  type="button"
+                  onClick={() =>
+                    onSelectTool(
+                      active ? { mode: 'inspect' } : { mode: 'holiday_decor', decorationId: decId },
+                    )
+                  }
+                  className={`rounded border px-2 py-1 text-[11px] font-semibold ${
+                    active
+                      ? 'border-amber-400 bg-amber-500/25 text-amber-100'
+                      : 'border-emerald-500/35 bg-[#10181d] text-emerald-200 hover:border-emerald-400'
+                  }`}
+                >
+                  {row.icon} {row.name} ({qty})
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Dual Economy Ledger */}
       <div className="iron-inset rounded-lg p-2.5">
@@ -179,12 +278,10 @@ export const BuildPanel: React.FC<BuildPanelProps> = ({
         </div>
       </div>
 
-      {/* Quick Enclosures Roster */}
+      {/* Active Enclosures */}
       <div>
-        <div className="mb-1.5 flex items-center justify-between">
-          <span className="text-[11px] font-semibold tracking-wider text-[#b5a78e] uppercase">
-            Active Enclosures ({enclosuresList.length})
-          </span>
+        <div className="mb-1.5 text-[11px] font-semibold tracking-wider text-[#b5a78e] uppercase">
+          Active Enclosures ({enclosuresList.length})
         </div>
         <div className="flex flex-col gap-1.5">
           {enclosuresList.map((enc) => {

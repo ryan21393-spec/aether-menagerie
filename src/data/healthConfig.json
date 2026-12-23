@@ -1,0 +1,14 @@
+{
+  "environmentWeight": 0.45,
+  "zooStateWeight": 0.30,
+  "balanceWeight": 0.25,
+  "degradedMax": 39,
+  "normalMax": 69,
+  "healthyMax": 87,
+  "herbivoreSparseFloraPenalty": 18,
+  "herbivoreMismatchForagingMult": 0.55,
+  "automatonRainCorrosionPenalty": 10,
+  "automatonStormChargeBonus": 14,
+  "dailyRecoveryRate": 8,
+  "dailyHarmRate": 11
+}

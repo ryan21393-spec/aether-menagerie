@@ -1,0 +1,112 @@
+{
+  "rivals": [
+    {
+      "Name": "rival_ironspire",
+      "id": "rival_ironspire",
+      "name": "Ironspire Menagerie",
+      "callsign": "AETH-01",
+      "director": "Baroness Vane",
+      "emblemIcon": "🦅",
+      "accentColor": "#f59e0b",
+      "signatureSpeciesId": "gilded_griffin",
+      "baseAppeal": 85,
+      "baseShowRevenue": 260,
+      "baseArenaWins": 3,
+      "motto": "Brass perfection, zero sentiment."
+    },
+    {
+      "Name": "rival_skygardens",
+      "id": "rival_skygardens",
+      "name": "Gilded Skygardens",
+      "callsign": "SKY-04",
+      "director": "Lord Alistair Finch",
+      "emblemIcon": "🦄",
+      "accentColor": "#38bdf8",
+      "signatureSpeciesId": "sky_pegasus",
+      "baseAppeal": 115,
+      "baseShowRevenue": 420,
+      "baseArenaWins": 2,
+      "motto": "Elegance suspended above the smog."
+    },
+    {
+      "Name": "rival_obsidian",
+      "id": "rival_obsidian",
+      "name": "Obsidian Vaultworks",
+      "callsign": "VLT-09",
+      "director": "Warden Krell",
+      "emblemIcon": "🐲",
+      "accentColor": "#ef4444",
+      "signatureSpeciesId": "cinder_wyrm",
+      "baseAppeal": 70,
+      "baseShowRevenue": 190,
+      "baseArenaWins": 6,
+      "motto": "If it breathes fire, bolt it to bedrock."
+    },
+    {
+      "Name": "rival_veridian",
+      "id": "rival_veridian",
+      "name": "Veridian Clockworks",
+      "callsign": "VRD-07",
+      "director": "Dr. Clara Mallow",
+      "emblemIcon": "⚙️",
+      "accentColor": "#34d399",
+      "signatureSpeciesId": "brass_automaton_owl",
+      "baseAppeal": 95,
+      "baseShowRevenue": 310,
+      "baseArenaWins": 4,
+      "motto": "Why tame nature when you can wind it?"
+    }
+  ],
+  "templates": [
+    {
+      "Name": "bc_sparring",
+      "id": "bc_sparring",
+      "sceneType": "sparring",
+      "headline": "CHAMPION ARENA STREAK AT {RIVAL}",
+      "ticker": "{DIRECTOR} issues open sparring challenge · Spectator purses surging across the capital",
+      "caption": "{RIVAL}'s prized {SPECIES} just claimed another Arena victory. Answer their Challenge Bout for bonus Cash & RP!",
+      "challengeRewardCash": 240,
+      "challengeRewardRp": 22
+    },
+    {
+      "Name": "bc_show",
+      "id": "bc_show",
+      "sceneType": "show",
+      "headline": "SOLD-OUT AMPHITHEATER GALA AT {RIVAL}",
+      "ticker": "Standing ovation reported · Ticket revenue climbs +18% overnight",
+      "caption": "{DIRECTOR} unveiled a dazzling {SPECIES} showcase. Study their broadcast tape to glean Bestiary insights!",
+      "challengeRewardCash": 210,
+      "challengeRewardRp": 18
+    },
+    {
+      "Name": "bc_unveiling",
+      "id": "bc_unveiling",
+      "sceneType": "unveiling",
+      "headline": "SYNTHETIC UNVEILING: {RIVAL} BREAKS GROUND",
+      "ticker": "Arcane Guild inspectors verify new custom-forged lineage",
+      "caption": "{RIVAL} revealed a newly tuned {SPECIES} on live aether-vision. Time to outshine them in the Synthesis Lab!",
+      "challengeRewardCash": 280,
+      "challengeRewardRp": 28
+    },
+    {
+      "Name": "bc_storm_breach",
+      "id": "bc_storm_breach",
+      "sceneType": "storm_breach",
+      "headline": "BREAKING: STORM SURGE ROCKS {RIVAL}",
+      "ticker": "Arc lightning tests perimeter pylons · Admiralty monitors containment readiness",
+      "caption": "Severe storm static rattled {RIVAL}'s outer vaults! Keep your own Runic Pylons charged while their Appeal dips.",
+      "challengeRewardCash": 190,
+      "challengeRewardRp": 25
+    },
+    {
+      "Name": "bc_holiday_gala",
+      "id": "bc_holiday_gala",
+      "sceneType": "holiday_gala",
+      "headline": "WINTER YULE SPECTACULAR AT {RIVAL}",
+      "ticker": "Holiday lanterns & festive shows draw record winter crowds",
+      "caption": "{RIVAL} lit up their grand pavilion with holiday garlands and festive performances. Spread cheer to stay ahead!",
+      "challengeRewardCash": 230,
+      "challengeRewardRp": 20
+    }
+  ]
+}

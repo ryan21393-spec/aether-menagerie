@@ -1,6 +1,6 @@
 import React from 'react'
-import { Compass, Plane, PlusCircle, Sparkles } from 'lucide-react'
-import { getSpeciesById, SPECIES_TABLE, TRAIT_EFFECTS } from '../data'
+import { Compass, HelpCircle, Map, Plane, PlusCircle, Sparkles } from 'lucide-react'
+import { getAllSpecies, getSpeciesById, getUiCopy, TRAIT_EFFECTS } from '../data'
 import { EXPEDITION_ZONES, type ExpeditionZoneId, type ParkState } from '../sim'
 import { SpeciesIcon } from './SpeciesIcon'
 import { VacuumTubeBar } from './VacuumTubeBar'
@@ -8,31 +8,46 @@ import { VacuumTubeBar } from './VacuumTubeBar'
 interface ExpeditionPanelProps {
   state: ParkState
   onDispatchExpedition: (zoneId: ExpeditionZoneId) => void
+  onOpenExpeditionMap: () => void
   onAdoptSpecies: (speciesId: string) => void
+  onOpenHelp: (sectionId: string) => void
 }
 
 export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
   state,
   onDispatchExpedition,
+  onOpenExpeditionMap,
   onAdoptSpecies,
+  onOpenHelp,
 }) => {
-  const adoptableSpecies = SPECIES_TABLE.filter((s) => s.tier === 'Sanctuary')
+  const adoptableSpecies = getAllSpecies().filter(
+    (s) => !s.isAutomaton && !s.isSignatureChimera && (s.tier === 'Sanctuary' || s.id === 'cinder_wyrm'),
+  )
   const holdingBay = Object.values(state.creatures).filter((c) => c.enclosureId === null)
   const exp = state.activeExpedition
   const activeZone = exp ? EXPEDITION_ZONES.find((z) => z.id === exp.zoneId) : null
 
   return (
     <div className="flex flex-col gap-3.5">
-      {/* Airship Expedition Dispatch */}
+      {/* Airship Expedition Dispatch (1-Day Interactive Runs) */}
       <div>
         <div className="mb-2 flex items-center justify-between">
           <h2 className="font-display flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-amber-200 uppercase">
             <Compass className="h-3.5 w-3.5 text-cyan-400" />
-            HMS Brasswind Expeditions
+            HMS Brasswind (1-Day Runs)
           </h2>
-          <span className="font-mono-gauge text-[10px] text-cyan-300">
-            {exp ? 'IN FLIGHT' : 'DOCKED'}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="font-mono-gauge text-[10px] text-cyan-300">
+              {exp ? 'IN FLIGHT' : 'DOCKED'}
+            </span>
+            <button
+              type="button"
+              onClick={() => onOpenHelp('expeditions')}
+              className="text-[#a59780] hover:text-amber-300"
+            >
+              <HelpCircle className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
 
         {exp && activeZone ? (
@@ -43,17 +58,22 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
                 {activeZone.name}
               </span>
               <span className="font-mono-gauge text-[11px] text-amber-200">
-                {Math.min(exp.durationDays, exp.progressDays)}/{exp.durationDays}d
+                {Math.round((exp.progressDays / exp.durationDays) * 100)}%
               </span>
             </div>
-            <VacuumTubeBar
-              value={exp.progressDays + state.dayProgress}
-              max={exp.durationDays}
-              tone="cyan"
-            />
-            <p className="mt-2 text-[11px] text-[#a69a84]">
-              Returning with random specimen, Soil Cores, and Research telemetry. Watch the airship
-              return to the northwest dock!
+            <VacuumTubeBar value={exp.progressDays} max={exp.durationDays} tone="cyan" />
+            <button
+              id="open-expedition-map-btn"
+              type="button"
+              onClick={onOpenExpeditionMap}
+              className="brass-btn mt-2.5 flex w-full items-center justify-center gap-1.5 rounded py-1.5 text-xs"
+            >
+              <Map className="h-3.5 w-3.5" />
+              Open Interactive Expedition Map
+            </button>
+            <p className="mt-1.5 text-[10px] text-[#a69a84]">
+              Pilot the rover to gather wild flora, creatures &amp; salvage—or let the 1-day run
+              auto-resolve in the background.
             </p>
           </div>
         ) : (
@@ -70,9 +90,7 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
                     <div>
                       <div className="text-xs font-bold text-[#f3e8d2]">{zone.name}</div>
                       <div className="mt-0.5 text-[10px] text-[#a3967f]">
-                        {zone.durationDays} Days · {zone.dangerLabel} · +{zone.soilCoreRange[0]}–
-                        {zone.soilCoreRange[1]} Soil Cores · +{zone.researchRange[0]}–
-                        {zone.researchRange[1]} RP
+                        1 Game Day · {zone.dangerLabel} · +{zone.salvageRange[0]}–{zone.salvageRange[1]} Salvage · +{zone.researchRange[0]}–{zone.researchRange[1]} RP
                       </div>
                     </div>
                     <button
@@ -86,7 +104,7 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
                     </button>
                   </div>
                   <p className="mt-1 text-[11px] leading-snug text-[#958974]">{zone.description}</p>
-                  <div className="font-mono-gauge mt-1.5 flex items-center gap-2 text-[10px]">
+                  <div className="font-mono-gauge mt-1 flex items-center gap-2 text-[10px]">
                     <span className={state.cash >= zone.costCash ? 'text-amber-300' : 'text-red-400'}>
                       Cost: ${zone.costCash}
                     </span>
@@ -111,12 +129,12 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
 
       <div className="brass-divider" />
 
-      {/* Direct Sanctuary Adoption */}
+      {/* Direct Adoption Exchange (includes Aether Pegasus & Crucible Dragon!) */}
       <div>
         <div className="mb-2 flex items-center justify-between">
           <h3 className="font-display flex items-center gap-1.5 text-xs font-bold tracking-[0.12em] text-amber-200 uppercase">
             <PlusCircle className="h-3.5 w-3.5 text-emerald-400" />
-            Sanctuary Adoption Exchange
+            Specimen Adoption Exchange
           </h3>
         </div>
         <div className="flex flex-col gap-1.5">
@@ -130,9 +148,17 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
                 <div className="flex items-center gap-2">
                   <SpeciesIcon speciesId={sp.id} size="md" />
                   <div>
-                    <div className="text-xs font-semibold text-[#efe4d0]">{sp.name}</div>
+                    <div className="text-xs font-semibold text-[#efe4d0]">
+                      {sp.name}{' '}
+                      {sp.tier === 'Supermax' && (
+                        <span className="rounded bg-red-950/70 px-1 text-[9px] text-red-300">
+                          Supermax
+                        </span>
+                      )}
+                    </div>
                     <div className="text-[10px] text-[#9e917b]">
-                      {sp.family} · Req: <span className="text-emerald-300">{sp.requiredMaturationStage}</span> · Appeal {sp.guestAppeal} / Dread {sp.dreadAura}
+                      {sp.family} ({sp.diet}) · Req:{' '}
+                      <span className="text-emerald-300">{sp.requiredMaturationStage}</span>
                     </div>
                   </div>
                 </div>
@@ -153,7 +179,7 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
 
       <div className="brass-divider" />
 
-      {/* Cryo-Holding Bay Roster */}
+      {/* Holding Bay */}
       <div>
         <div className="mb-1.5 flex items-center justify-between">
           <h3 className="text-[11px] font-semibold tracking-wider text-[#b5a78e] uppercase">
@@ -163,7 +189,7 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
         </div>
         {holdingBay.length === 0 ? (
           <div className="iron-inset rounded-md p-2.5 text-center text-[11px] text-[#8b7f6b]">
-            No specimens awaiting transfer. Adopt, synthesize, or dispatch an airship.
+            {getUiCopy('empty_holding_bay', state.settings.sarcasticTone)}
           </div>
         ) : (
           <div className="flex flex-col gap-1.5">
@@ -181,7 +207,7 @@ export const ExpeditionPanel: React.FC<ExpeditionPanelProps> = ({
                       <div className="font-semibold text-[#efe4d0]">
                         {cr.nickname}{' '}
                         <span className="text-[10px] font-normal text-[#9e917b]">
-                          ({sp.name})
+                          ({cr.chimera ? cr.chimera.customName : sp.name})
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 text-[10px]">

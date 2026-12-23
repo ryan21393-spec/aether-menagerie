@@ -1,0 +1,98 @@
+[
+  {
+    "Name": "task_1_enclosure",
+    "id": "task_1_enclosure",
+    "order": 1,
+    "title": "Inspect or Build an Enclosure",
+    "hint": "Click any enclosure on the park map (or build a new one in the Build tab) to open the Inspector.",
+    "triggerKey": "inspect_or_build_enclosure",
+    "rewardCash": 100,
+    "rewardResearch": 8,
+    "highlightTarget": "tab-build",
+    "manualSectionId": "enclosures"
+  },
+  {
+    "Name": "task_2_flora",
+    "id": "task_2_flora",
+    "order": 2,
+    "title": "Plant Flora & Shape a Habitat",
+    "hint": "Inside the Enclosure Inspector, plant any flora to dynamically update the Habitat Name & Type.",
+    "triggerKey": "plant_flora",
+    "rewardCash": 120,
+    "rewardResearch": 10,
+    "highlightTarget": "tab-inspector",
+    "manualSectionId": "enclosures"
+  },
+  {
+    "Name": "task_3_creature_health",
+    "id": "task_3_creature_health",
+    "order": 3,
+    "title": "Adopt or Place a Creature & Check Health",
+    "hint": "Adopt a creature in Expeditions or assign one from the Holding Bay, then review its Health/Condition breakdown.",
+    "triggerKey": "adopt_or_place_creature",
+    "rewardCash": 140,
+    "rewardResearch": 12,
+    "highlightTarget": "tab-expedition",
+    "manualSectionId": "health"
+  },
+  {
+    "Name": "task_4_expedition",
+    "id": "task_4_expedition",
+    "order": 4,
+    "title": "Launch an Airship Expedition",
+    "hint": "Dispatch HMS Brasswind in the Expeditions tab, then click Open Expedition Map to pilot the rover directly.",
+    "triggerKey": "launch_expedition",
+    "rewardCash": 180,
+    "rewardResearch": 15,
+    "highlightTarget": "tab-expedition",
+    "manualSectionId": "expeditions"
+  },
+  {
+    "Name": "task_5_arena",
+    "id": "task_5_arena",
+    "order": 5,
+    "title": "Run a Training Arena Match",
+    "hint": "Build a Training Arena (or open the Arena tab) and spar two owned creatures for XP, Cash, and RP.",
+    "triggerKey": "run_arena_match",
+    "rewardCash": 200,
+    "rewardResearch": 18,
+    "highlightTarget": "tab-arena",
+    "manualSectionId": "arena"
+  },
+  {
+    "Name": "task_6_show",
+    "id": "task_6_show",
+    "order": 6,
+    "title": "Host an Amphitheater Show",
+    "hint": "Build a Show Amphitheater (or open the Shows tab) and star a creature in a live public performance.",
+    "triggerKey": "host_show",
+    "rewardCash": 220,
+    "rewardResearch": 18,
+    "highlightTarget": "tab-shows",
+    "manualSectionId": "shows"
+  },
+  {
+    "Name": "task_7_bestiary",
+    "id": "task_7_bestiary",
+    "order": 7,
+    "title": "Consult the Bestiary or Manual",
+    "hint": "Open the Bestiary tab or click the ? Manual button in the top bar to track species knowledge & abilities.",
+    "triggerKey": "open_bestiary_or_manual",
+    "rewardCash": 150,
+    "rewardResearch": 20,
+    "highlightTarget": "tab-bestiary",
+    "manualSectionId": "basics"
+  },
+  {
+    "Name": "task_8_lab",
+    "id": "task_8_lab",
+    "order": 8,
+    "title": "Synthesize a Hybrid or Craft an Automaton",
+    "hint": "In the Lab tab, fuse two creatures with Magic/Genetics (try Pegasus + Dragon!) or forge a Clockwork Automaton.",
+    "triggerKey": "synthesis_or_automaton",
+    "rewardCash": 350,
+    "rewardResearch": 35,
+    "highlightTarget": "tab-synthesis",
+    "manualSectionId": "synthesis"
+  }
+]

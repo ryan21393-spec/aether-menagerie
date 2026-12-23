@@ -2,11 +2,23 @@ import type { ContainmentTier } from '../data'
 import type { ExpeditionZone } from './types'
 
 export const GRID_SIZE = 8
-export const BASE_GROWTH_PCT_PER_DAY = 2.6
+/** 1 full in-game day = 30 real-world minutes (1800s) at 1x normal speed */
+export const REAL_SECONDS_PER_DAY_1X = 1800
+/** Daylight = first 20 min (2/3 of day); Night = last 10 min (1/3 of day) */
+export const DAYLIGHT_FRACTION = 2 / 3
+
+export const SANTA_FIRST_VISIT_SEC = 5 * 60 // 5 minutes into a new game
+export const SANTA_REPEAT_INTERVAL_SEC = 15 * 60 // every 15 minutes after
+
+export const BASE_GROWTH_PCT_PER_DAY = 3.2
 export const SOIL_CORE_BOOST_PCT = 25
-export const BASE_PASSIVE_REPAIR_PER_DAY = 6
+export const BASE_PASSIVE_REPAIR_PER_DAY = 7
 export const SYNTHESIS_CASH_COST = 120
 export const SYNTHESIS_RP_COST = 10
+
+export const ARENA_COST_CASH = 420
+export const AMPHITHEATER_COST_CASH = 480
+export const PATH_COST = 20
 
 export interface EnclosureBlueprint {
   tier: ContainmentTier
@@ -59,25 +71,27 @@ export const ENCLOSURE_BLUEPRINTS: Readonly<Record<ContainmentTier, EnclosureBlu
   },
 }
 
-export const PATH_COST = 20
-
+/** All expeditions last 1 full in-game day (30 real minutes at 1x speed) */
 export const EXPEDITION_ZONES: readonly ExpeditionZone[] = [
   {
     id: 'misty_moors',
     name: 'Misty Moorlands',
-    durationDays: 4,
+    durationDays: 1,
     costCash: 140,
     costResearch: 0,
-    speciesPool: ['brass_fawn', 'wisp_moth', 'cinder_newt', 'moss_stag', 'aether_owl'],
+    speciesPool: ['brass_fawn', 'wisp_moth', 'cinder_newt', 'sky_pegasus', 'moss_stag', 'aether_owl'],
+    floraPool: ['grass_tuft', 'berry_bush', 'broadleaf_tree', 'water_fern'],
     soilCoreRange: [1, 2],
-    researchRange: [12, 22],
+    researchRange: [14, 24],
+    salvageRange: [1, 3],
     dangerLabel: 'Low Risk',
-    description: 'Fog-shrouded heathland rich in Sanctuary wildlife and fertile humus cores.',
+    description:
+      'Fog-shrouded heathland rich in Sanctuary wildlife (including Aether Pegasus), meadow flora, and brass salvage.',
   },
   {
     id: 'aether_ruins',
     name: 'Sunken Aether Ruins',
-    durationDays: 7,
+    durationDays: 1,
     costCash: 320,
     costResearch: 0,
     speciesPool: [
@@ -86,29 +100,37 @@ export const EXPEDITION_ZONES: readonly ExpeditionZone[] = [
       'tempest_drake',
       'mirage_kitsune',
       'basalt_golem',
+      'sky_pegasus',
     ],
+    floraPool: ['glow_fungi', 'crystal_reed', 'water_fern', 'conifer_pine'],
     soilCoreRange: [1, 3],
-    researchRange: [28, 48],
+    researchRange: [30, 50],
+    salvageRange: [2, 5],
     dangerLabel: 'Moderate Risk',
-    description: 'Collapsed clockwork viaducts sheltering volatile Research-tier entities.',
+    description:
+      'Collapsed clockwork viaducts sheltering Research entities, glowing fungi, and prime Automaton salvage.',
   },
   {
     id: 'abyssal_spire',
     name: 'Abyssal Trench Spire',
-    durationDays: 10,
+    durationDays: 1,
     costCash: 580,
     costResearch: 15,
     speciesPool: [
       'miasma_hound',
+      'cinder_wyrm',
       'chronos_sphinx',
       'iron_manticore',
       'solar_leviathan',
       'abyss_kraken',
     ],
+    floraPool: ['blight_thorn', 'glow_fungi', 'crystal_reed', 'conifer_pine'],
     soilCoreRange: [2, 3],
     researchRange: [55, 90],
+    salvageRange: [4, 7],
     dangerLabel: 'Extreme Risk',
-    description: 'Deep-rift obelisk harboring malevolent Supermax anomalies prized by the Admiralty.',
+    description:
+      'Deep-rift obelisk harboring Crucible Dragons, Abyssal anomalies, blighted flora, and rare relic salvage.',
   },
 ]
 
@@ -127,4 +149,6 @@ export const NICKNAME_PREFIXES = [
   'Tarnish',
   'Wick',
   'Prism',
+  'Zephyr',
+  'Ember',
 ]
